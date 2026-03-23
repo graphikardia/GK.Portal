@@ -27,6 +27,7 @@ import {
 import { Footer } from './components/Footer';
 import { GetQuoteForm } from './components/GetQuoteForm';
 import { Analytics } from './lib/analytics';
+import { ChatWidget } from './components/ChatWidget';
 
 function GlobalSystems() {
   const navigate = useNavigate();
@@ -116,6 +117,7 @@ export default function App() {
       <Analytics />
       <ThemeGate>
         <CustomCursor />
+        <ChatWidget />
         <Router>
           <GlobalSystems />
           {loading ? (
