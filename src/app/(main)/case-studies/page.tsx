@@ -318,7 +318,7 @@ export default function CaseStudiesPage() {
                   ))}
                 </div>
 
-                <div className="mt-4 flex items-center justify-between gap-6 rounded-2xl border border-line bg-bg p-6 md:p-8">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-bg p-6 md:flex-nowrap md:gap-6 md:p-8">
                   <div>
                     <p className="mb-1 font-mono text-[11px] uppercase tracking-widest text-muted">
                       {study.kind === "concept" ? "Reference design" : "Live website"}

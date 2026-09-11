@@ -39,10 +39,45 @@ export const IG_PROFILE = "https://www.instagram.com/graphikardia";
 export const postUrl = (p: IgPost) =>
   `https://www.instagram.com/${p.handle}/${p.type === "reel" ? "reel" : "p"}/${p.id}/`;
 
-/* Instagram's own media-size endpoint: follows a redirect to the real,
-   freshly-signed thumbnail for the post. Never expires, unlike scraped CDN links. */
+/* Reel covers downloaded from Instagram's CDN and hosted locally so they
+   never expire or get blocked. Unlisted posts fall back to the live media
+   endpoint below. */
+const LOCAL_COVERS: Record<string, string> = {
+  "Dc-m9R9Rjgo": "/work/ig/Dc-m9R9Rjgo.jpg",
+  "DcNHRi-JC_9": "/work/ig/DcNHRi-JC_9.jpg",
+  "DbM2q1Bp3ge": "/work/ig/DbM2q1Bp3ge.jpg",
+  "Daz9jlwpd6G": "/work/ig/Daz9jlwpd6G.jpg",
+  "DaHY97pxayN": "/work/ig/DaHY97pxayN.jpg",
+  "DZ2oLTwSXNt": "/work/ig/DZ2oLTwSXNt.jpg",
+  "DYRcNZcy_PZ": "/work/ig/DYRcNZcy_PZ.jpg",
+  "DW3Ib_rEaaJ": "/work/ig/DW3Ib_rEaaJ.jpg",
+  "DWAtzsFEyqH": "/work/ig/DWAtzsFEyqH.jpg",
+  "DSjdSVOkUcM": "/work/ig/DSjdSVOkUcM.jpg",
+  "DSZMOYggRZG": "/work/ig/DSZMOYggRZG.jpg",
+  "DSJxBESCWH0": "/work/ig/DSJxBESCWH0.jpg",
+  "DQJkpikEfDC": "/work/ig/DQJkpikEfDC.jpg",
+  "DOTKv3ZgRcY": "/work/ig/DOTKv3ZgRcY.jpg",
+  "DOaZ27WgSCK": "/work/ig/DOaZ27WgSCK.jpg",
+  "DOV5yPckbkk": "/work/ig/DOV5yPckbkk.jpg",
+  "DOezkSIk8vv": "/work/ig/DOezkSIk8vv.jpg",
+  "DOtnm0rEuh2": "/work/ig/DOtnm0rEuh2.jpg",
+  "DNXPoDvJuqO": "/work/ig/DNXPoDvJuqO.jpg",
+  "DPET92ZgXr3": "/work/ig/DPET92ZgXr3.jpg",
+  "DPoqiFuAVp9": "/work/ig/DPoqiFuAVp9.jpg",
+  "DPeBy5zgeLA": "/work/ig/DPeBy5zgeLA.jpg",
+  "DQLmpRuAWas": "/work/ig/DQLmpRuAWas.jpg",
+  "DRwv7bIgTG9": "/work/ig/DRwv7bIgTG9.jpg",
+  "DRWTxnNAVIU": "/work/ig/DRWTxnNAVIU.jpg",
+  "DRKJKHTgWoX": "/work/ig/DRKJKHTgWoX.jpg",
+  "DJIha3wBEkC": "/work/ig/DJIha3wBEkC.jpg",
+  "DJDZzvaBg-9": "/work/ig/DJDZzvaBg-9.jpg",
+  "DMziY45RBcp": "/work/ig/DMziY45RBcp.jpg",
+  "DQd1-CKAdd4": "/work/ig/DQd1-CKAdd4.jpg",
+};
+
+/* Real, never-expiring Instagram thumbnail via the media-size endpoint. */
 export const igMediaUrl = (p: IgPost) =>
-  `https://www.instagram.com/p/${p.id}/media/?size=l`;
+  LOCAL_COVERS[p.id] ?? `https://www.instagram.com/p/${p.id}/media/?size=l`;
 
 /* Person grouping order — Medella is pinned last per client's request. */
 export const PERSON_ORDER: IgPerson[] = [

@@ -212,18 +212,20 @@ export default function Home() {
         </section>
 
         {/* MARQUEE TICKER — full-width energy strip */}
-        <div className="mb-32 -mx-6 md:-mx-12 md:mb-44">
-          <Marquee
-            items={[
-              "Website Development",
-              "SEO",
-              "Performance Marketing",
-              "AI Chatbots",
-              "Social Media",
-              "Branding & Design",
-              "Local SEO",
-            ]}
-          />
+        <div className="mb-32 w-full md:mb-44">
+          <div className="-mx-6 md:-mx-12">
+            <Marquee
+              items={[
+                "Website Development",
+                "SEO",
+                "Performance Marketing",
+                "AI Chatbots",
+                "Social Media",
+                "Branding & Design",
+                "Local SEO",
+              ]}
+            />
+          </div>
         </div>
 
         {/* SERVICES SECTION */}
