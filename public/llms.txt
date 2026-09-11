@@ -1,0 +1,33 @@
+# Graphikardia
+
+Graphikardia is a web design and digital marketing studio in Bangalore, India. We build websites, improve search visibility, and run performance marketing campaigns for growing businesses.
+
+## Official pages
+
+- Homepage: https://graphikardia.com
+- About: https://graphikardia.com/about
+- Services: https://graphikardia.com/services
+- Privacy Policy: https://graphikardia.com/privacy
+- Terms & Conditions: https://graphikardia.com/terms
+- Cookie Policy: https://graphikardia.com/cookies
+- Refund Policy: https://graphikardia.com/refund
+- Sitemap: https://graphikardia.com/sitemap.xml
+
+## Contact
+
+- Email: hello@graphikardia.com
+- Phone: +91 7975594203
+- HQ: Bangalore, Karnataka, India
+
+## Services
+
+- Custom website development (Next.js and React)
+- Search engine optimization (technical, on-page, local)
+- Performance marketing and conversion rate optimization
+- AI-powered chatbots and workflow automations
+
+## Legal note
+
+This site does not set advertising or analytics cookies. We do not track visitors. The contact form opens your email app and sends your inquiry directly to hello@graphikardia.com from your own device; we do not store submissions on this site.
+
+For brand or press inquiries, use the official domain: https://graphikardia.com
