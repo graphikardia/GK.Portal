@@ -19,7 +19,7 @@ function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-line-strong text-fg transition-colors outline-none hover:border-accent hover:text-accent-fg"
+      className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-header-line text-header-fg transition-colors outline-none hover:border-header-accent hover:text-header-accent-strong"
     >
       {isDark ? (
         <svg
@@ -91,26 +91,24 @@ export function Header() {
         Skip to main content
       </a>
       <header
-        className={`fixed inset-x-0 top-0 z-40 border-b transition-all duration-300 ${
-          scrolled
-            ? "border-line bg-bg/85 backdrop-blur-2xl shadow-[0_8px_30px_-12px_rgba(23,20,18,0.18)]"
-            : "border-transparent bg-transparent"
+        className={`fixed inset-x-0 top-0 z-40 border-b border-header-line bg-header-bg transition-all duration-300 ${
+          scrolled ? "shadow-header" : ""
         }`}
       >
         <div className="container-page flex h-20 items-center justify-between">
           <Link
             href="/"
-            className="font-serif text-2xl font-black tracking-tighter text-fg outline-none"
+            className="font-serif text-2xl font-black tracking-tighter text-header-accent outline-none"
           >
-            Graphikardia<span className="text-accent-fg">.</span>
+            Graphikardia<span className="text-header-accent-strong">.</span>
           </Link>
 
           <nav
             aria-label="Main Navigation"
-            className="hidden items-center gap-8 text-sm font-medium tracking-wide text-muted md:flex"
+            className="hidden items-center gap-8 text-sm font-medium tracking-wide text-header-muted md:flex"
           >
             {navLinks.map((link) => (
-              <Link key={link.href} href={link.href} className="link-muted outline-none">
+              <Link key={link.href} href={link.href} className="link-header outline-none">
                 {link.label}
               </Link>
             ))}
@@ -125,7 +123,7 @@ export function Header() {
             </div>
             <button
               type="button"
-              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center text-fg outline-none md:hidden"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center text-header-fg outline-none md:hidden"
               aria-expanded={menuOpen}
               aria-controls={menuId}
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -153,7 +151,7 @@ export function Header() {
 <div
         id={menuId}
         hidden={!menuOpen}
-        className="mx-4 mb-4 rounded-3xl border border-line bg-bg/95 backdrop-blur-md md:hidden"
+        className="mx-4 mb-4 rounded-3xl border border-header-line bg-header-bg/95 backdrop-blur-md md:hidden"
       >
           <nav aria-label="Mobile Navigation" className="container-page flex flex-col py-6">
             {navLinks.map((link) => (
@@ -161,7 +159,7 @@ export function Header() {
                 key={link.href}
                 href={link.href}
                 onClick={closeMenu}
-                className="border-b border-line py-4 font-serif text-2xl text-fg outline-none"
+                className="link-header border-b border-header-line py-4 font-serif text-2xl text-header-fg outline-none"
               >
                 {link.label}
               </Link>
