@@ -180,7 +180,8 @@ function MetricsChart({ data }: { data: IgPost[] }) {
         <div>
           <h3 className="mb-1 font-serif text-2xl text-fg">Reach by client</h3>
           <p className="font-sans text-sm text-muted">
-            Live totals pulled from each account&apos;s public reel pages, per client.
+            Totals as shown on each account&apos;s public pages when last synced (Sep&nbsp;2026) — counts on
+            Instagram move constantly, so open a post to see the latest.
           </p>
         </div>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Choose a metric">
