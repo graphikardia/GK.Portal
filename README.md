@@ -1,54 +1,20 @@
-# Graphikardia — portfolio & agency site
+# Graphikardia — "Brands with a pulse"
 
-Source for the Graphikardia studio website (https://graphikardia.com). A web design and
-digital marketing studio in Bangalore, India.
+Studio site. Next.js 16 · React Three Fiber · GSAP ScrollTrigger · Lenis.
 
-## Stack
+    npm install && npm run dev      # http://localhost:3000
 
-- Next.js 16 (App Router, Turbopack), React 19, TypeScript
-- Tailwind CSS v4 with CSS-custom-property design tokens
-- Self-hosted fonts via `next/font` (Inter + Newsreader)
-- No analytics, no advertising, no third-party scripts — fonts and assets are served
-  from this domain
+Story: ECG preloader → beating 3D heart hero → manifesto ("flatline") → Vital signs (7 services as live monitors,
+pinned horizontal) → Case files (pinned flip-through; Live vs Concept labelled) → Motion ward (reel columns) →
+Protocol (check-up → diagnosis → treatment → recovery dial) → Founder → Contact + cursor-driven ECG footer.
 
-## Development
+Content lives in `src/data/content.ts`. Reel previews in `public/reels` are 6-second silent cuts of the
+original Instagram videos from the Gk repo. Legal pages (privacy, terms, cookies, refund) from the old
+`portfolio` repo are not ported yet.
 
-```bash
-npm install
-npm run dev
-```
+## Admin (added 2026-12)
 
-Open http://localhost:3000.
-
-## Scripts
-
-- `npm run dev` — local dev server
-- `npm run build` — production build
-- `npm run start` — serve the production build
-- `npm run lint` — ESLint check
-
-## Structure
-
-- `src/app` — App Router pages (home, about, work, case-studies, contact) and legal
-  pages (privacy, terms, cookies, refund)
-- `src/components/new` — shared components (header, footer, contact form, reels gallery,
-  growth chart, breadcrumbs, cookie banner)
-- `src/data/instagram.ts` — Instagram reel/post gallery data and metrics
-- `public/llms.txt` — machine-readable site summary for LLMs
-- Metadata, sitemap, robots, manifest, and favicon files under `src/app`
-
-## Domain & SEO
-
-- Canonical domain: `https://graphikardia.com` (set as `metadataBase`)
-- Unique titles, meta descriptions, and canonical tags per page
-- `sitemap.ts`, `robots.ts`, Open Graph + Twitter share images, JSON-LD
-  (Organization, WebSite, BreadcrumbList)
-- Custom 404 page at `src/app/not-found.tsx`
-
-## Data & privacy posture
-
-- Contact form opens the visitor's email app (mailto) — no server-side storage
-- The site sets no analytics or advertising cookies; only a local-storage flag for the
-  cookie notice
-- Meter info for the growth chart and Instagram metrics is gathered from public
-  account data
+- `/admin`: one login for both sites (password + authenticator code, 5 tries per 15 min, 12-hour httpOnly SameSite=Strict session).
+- Inbox (both contact forms, CSV export), Videos (upload/reorder/hide/delete per site), Text & info (every text field incl. SEO), Résumé (PDF for the GK site), Security.
+- Data lives in `DATA_DIR` (`sites.db` + `uploads/`), shared with the GK site. Back it up.
+- First run: `npm run admin:setup`. Deploy guide: `../DEPLOY.md`. Instagram playbook: `../INSTAGRAM.md`.

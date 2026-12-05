@@ -1,25 +1,23 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from "next";
+import { defaults } from "@/data/content";
+import { getContent } from "@/lib/store";
+import { SITE_URL, serviceUrl } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://graphikardia.com';
-
-  const routes = [
-    { path: '', priority: 1.0 },
-    { path: '/work', priority: 0.9 },
-    { path: '/case-studies', priority: 0.9 },
-    { path: '/services', priority: 0.9 },
-    { path: '/about', priority: 0.7 },
-    { path: '/contact', priority: 0.8 },
-    { path: '/privacy', priority: 0.3 },
-    { path: '/terms', priority: 0.3 },
-    { path: '/cookies', priority: 0.3 },
-    { path: '/refund', priority: 0.3 },
-  ].map((route) => ({
-    url: `${baseUrl}${route.path}`,
-    lastModified: '2026-09-11',
-    changeFrequency: 'monthly' as const,
-    priority: route.priority,
-  }));
-
-  return routes;
+  const c = getContent("graphikardia", defaults);
+  const langs = { languages: { "en-IN": SITE_URL, "kn-IN": `${SITE_URL}/kn`, "hi-IN": `${SITE_URL}/hi` } };
+  return [
+    { url: SITE_URL, changeFrequency: "weekly", priority: 1, alternates: langs },
+    { url: `${SITE_URL}/kn`, changeFrequency: "monthly", priority: 0.6, alternates: langs },
+    { url: `${SITE_URL}/hi`, changeFrequency: "monthly", priority: 0.6, alternates: langs },
+    ...c.vitals.map((v) => ({ url: serviceUrl(v), changeFrequency: "monthly" as const, priority: 0.8 })),
+    ...c.caseStudies.map((s) => ({ url: `${SITE_URL}/work/${s.slug}`, changeFrequency: "monthly" as const, priority: 0.8 })),
+    { url: `${SITE_URL}/notes`, changeFrequency: "weekly", priority: 0.7 },
+    ...c.notes.map((n) => ({ url: `${SITE_URL}/notes/${n.slug}`, lastModified: n.date, changeFrequency: "monthly" as const, priority: 0.7 })),
+    { url: `${SITE_URL}/privacy`, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${SITE_URL}/terms`, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${SITE_URL}/llms.txt`, changeFrequency: "monthly", priority: 0.3 },
+  ];
 }

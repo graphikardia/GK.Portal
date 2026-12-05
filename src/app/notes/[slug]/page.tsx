@@ -1,0 +1,44 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { defaults } from "@/data/content";
+import { getContent } from "@/lib/store";
+import { SITE_URL } from "@/lib/seo";
+import { Ld, PageShell, breadcrumbLd } from "@/components/Page";
+
+export const dynamic = "force-dynamic";
+const find = (slug: string) => getContent("graphikardia", defaults).notes.find((n) => n.slug === slug);
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const n = find((await params).slug);
+  if (!n) return {};
+  return { title: n.title, description: n.summary, alternates: { canonical: `/notes/${n.slug}` }, openGraph: { type: "article", title: n.title, description: n.summary, publishedTime: n.date } };
+}
+
+export default async function NotePage({ params }: { params: Promise<{ slug: string }> }) {
+  const n = find((await params).slug);
+  if (!n) notFound();
+  const crumbs: [string, string][] = [["Notes", "/notes"], [n.title, `/notes/${n.slug}`]];
+  return (
+    <PageShell crumbs={crumbs}>
+      <Ld data={{ "@context": "https://schema.org", "@graph": [
+        { "@type": "BlogPosting", headline: n.title, description: n.summary, datePublished: n.date, dateModified: n.date, author: { "@id": `${SITE_URL}/#org`, "@type": "Organization", name: "Graphikardia" }, publisher: { "@id": `${SITE_URL}/#org` }, mainEntityOfPage: `${SITE_URL}/notes/${n.slug}`, inLanguage: "en-IN" },
+        breadcrumbLd(crumbs),
+      ] }} />
+      <article className="note">
+        <p className="eyebrow mono"><span>Note</span> <time dateTime={n.date}>{new Date(n.date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}</time> · Graphikardia</p>
+        <h1 className="note-title">{n.title}</h1>
+        <p className="svc-lede note-lede">{n.summary}</p>
+        {n.body.map((b) => (
+          <section key={b.h}>
+            <h2>{b.h}</h2>
+            <p>{b.p}</p>
+          </section>
+        ))}
+      </article>
+      <section className="svc-cta">
+        <p>Want us to look at yours?</p>
+        <a className="ct-mail" href="/#contact">Get a free check-up →</a>
+      </section>
+    </PageShell>
+  );
+}
