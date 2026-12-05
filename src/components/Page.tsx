@@ -1,4 +1,5 @@
 import { SITE_URL } from "@/lib/seo";
+import { ThemeToggle } from "./ThemeToggle";
 
 /** Shared frame for the inner pages: services, case studies, notes, legal, language pages. */
 export function PageShell({ crumbs, children, lang }: { crumbs: [string, string][]; children: React.ReactNode; lang?: string }) {
@@ -12,7 +13,7 @@ export function PageShell({ crumbs, children, lang }: { crumbs: [string, string]
             <span key={href}> / {i === crumbs.length - 1 ? <span>{label}</span> : <a href={href}>{label}</a>}</span>
           ))}
         </nav>
-        <a href="/#contact" className="nav-cta">Book a check-up</a>
+        <div className="nav-right"><ThemeToggle /><a href="/#contact" className="nav-cta">Book a check-up</a></div>
       </header>
       {children}
       <footer className="svc-foot mono">

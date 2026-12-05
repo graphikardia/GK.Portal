@@ -51,6 +51,19 @@ function Monitor({ v, i, total }: { v: Vital; i: number; total: number }) {
     window.addEventListener("resize", resize);
     const fn = waves[v.wave] ?? waves.sinus;
     const start = performance.now();
+    // Colours follow the light/dark theme: read them from the page's CSS.
+    const rgb = (hex: string) => {
+      const h = hex.trim().replace("#", "");
+      const n = parseInt(h.length === 3 ? h.replace(/./g, "$&$&") : h, 16);
+      return `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
+    };
+    let colors = { grid: "", bg: "" };
+    const readColors = () => {
+      const cs = getComputedStyle(document.documentElement);
+      colors = { grid: rgb(cs.getPropertyValue("--bone") || "#efe9df"), bg: rgb(cs.getPropertyValue("--ink-2") || "#171311") };
+    };
+    readColors();
+    window.addEventListener("themechange", readColors);
     function loop() {
       cancelAnimationFrame(raf);
       if (!visible) return;
@@ -58,7 +71,7 @@ function Monitor({ v, i, total }: { v: Vital; i: number; total: number }) {
       const { width: w, height: h } = c;
       ctx.clearRect(0, 0, w, h);
       // grid
-      ctx.strokeStyle = "rgba(239,233,223,0.06)";
+      ctx.strokeStyle = `rgba(${colors.grid},0.07)`;
       ctx.lineWidth = 1;
       for (let gx = 0; gx < w; gx += 24 * devicePixelRatio) {
         ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
@@ -85,8 +98,8 @@ function Monitor({ v, i, total }: { v: Vital; i: number; total: number }) {
       // erase band ahead of the head, like a real monitor
       const hx = head * w;
       const grad = ctx.createLinearGradient(hx, 0, hx + w * 0.08, 0);
-      grad.addColorStop(0, "rgba(23,19,17,1)");
-      grad.addColorStop(1, "rgba(23,19,17,0)");
+      grad.addColorStop(0, `rgba(${colors.bg},1)`);
+      grad.addColorStop(1, `rgba(${colors.bg},0)`);
       ctx.fillStyle = grad;
       ctx.fillRect(hx, 0, w * 0.08, h);
       ctx.fillStyle = "#ffd9cf";
@@ -97,6 +110,7 @@ function Monitor({ v, i, total }: { v: Vital; i: number; total: number }) {
     }
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener("themechange", readColors);
       io.disconnect();
       window.removeEventListener("resize", resize);
     };

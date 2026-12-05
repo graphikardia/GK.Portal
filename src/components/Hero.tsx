@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { live } from "./store";
 import { useSite } from "./SiteData";
+import { ThemeToggle } from "./ThemeToggle";
 import { usePathname } from "next/navigation";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -80,6 +81,7 @@ export function Nav() {
           Book a check-up
         </a>
       </nav>
+      <ThemeToggle />
       <button className="nav-burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
         <i /> <i />
       </button>

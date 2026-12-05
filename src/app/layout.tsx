@@ -4,6 +4,7 @@ import { defaults } from "@/data/content";
 import { getContent } from "@/lib/store";
 import { SITE_URL } from "@/lib/seo";
 import { Analytics } from "@/components/Analytics";
+import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--f-serif" });
@@ -33,7 +34,10 @@ export const viewport: Viewport = { themeColor: "#0d0b0a" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en-IN" suppressHydrationWarning className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         {children}
         <Analytics />

@@ -129,7 +129,7 @@ export const privacy: LegalDoc = {
         "Visit statistics: if we measure visits, we use a privacy-friendly tool we host ourselves. It sets no cookies, stores no IP addresses and doesn't follow you to other websites.",
       ],
     },
-    { h: "Cookies", p: ["The public pages set no advertising or tracking cookies. Your browser's session storage remembers that you've already seen the intro animation; it never leaves your device. The private admin area uses one essential sign-in cookie for the site owner only."] },
+    { h: "Cookies", p: ["The public pages set no advertising or tracking cookies. Your browser remembers two small preferences on your own device: that you've already seen the intro animation, and whether you chose the light or dark theme. Neither is ever sent to us. The private admin area uses one essential sign-in cookie for the site owner only."] },
     { h: "How we use your data", p: ["To answer your enquiry and, if you work with us, to discuss and deliver the work. We do not sell personal data, use it for advertising, or make automated decisions about you."] },
     { h: "Where it is stored and who sees it", p: ["Enquiries are stored on the server that runs this website, or delivered to our inbox at hello@graphikardia.com. Only Graphikardia can read them, through a password- and two-factor-protected admin area. The company that hosts the website processes technical data on our behalf. We don't share your data with anyone else unless the law requires it."] },
     { h: "How long we keep it", p: ["We keep enquiries for up to 24 months after our last contact, or longer if you become a client and the law requires records (for example tax records). You can ask us to delete your enquiry at any time."] },

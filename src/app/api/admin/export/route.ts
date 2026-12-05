@@ -1,5 +1,5 @@
 import { isAdmin } from "@/lib/auth";
-import { listMessages } from "@/lib/store";
+import { listMessages } from "@/lib/admin-data";
 
 export const runtime = "nodejs";
 
@@ -11,7 +11,7 @@ export async function GET() {
     if (/^[=+\-@]/.test(s)) s = "'" + s; // stop spreadsheet formula injection
     return `"${s.replace(/"/g, '""')}"`;
   };
-  const rows = listMessages();
+  const rows = await listMessages();
   const csv = [
     ["date", "site", "name", "email", "organisation", "topic", "message", "page", "read", "starred"].join(","),
     ...rows.map((m) => [new Date(m.created_at).toISOString(), m.site, m.name, m.email, m.org, m.topic, m.message, m.page, m.read, m.starred].map(esc).join(",")),

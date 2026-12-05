@@ -29,7 +29,12 @@ function useUpload() {
   const router = useRouter();
   const [pct, setPct] = useState<number | null>(null);
   const [msg, setMsg] = useState("");
-  function send(fd: FormData, done?: () => void) {
+  function send(fd: FormData, done?: () => void, maxMB = 300) {
+    const big = [...fd.values()].find((v) => v instanceof File && v.size > maxMB * 1024 * 1024) as File | undefined;
+    if (big) {
+      setMsg(`${big.name} is ${(big.size / 1048576).toFixed(1)} MB; the limit here is ${maxMB} MB. Export a shorter or smaller version.`);
+      return;
+    }
     setMsg("");
     setPct(0);
     const x = new XMLHttpRequest();
@@ -40,7 +45,7 @@ function useUpload() {
       let j: { ok?: boolean; error?: string } = {};
       try { j = JSON.parse(x.responseText); } catch {}
       if (x.status === 200 && j.ok) {
-        setMsg("Uploaded ✓");
+        setMsg("Saved ✓");
         done?.();
         router.refresh();
       } else setMsg(j.error || `Upload failed (${x.status})`);
@@ -51,7 +56,7 @@ function useUpload() {
   return { pct, msg, send };
 }
 
-export function VideoUpload({ site }: { site: string }) {
+export function VideoUpload({ site, maxMB, github }: { site: string; maxMB: number; github: boolean }) {
   const form = useRef<HTMLFormElement>(null);
   const { pct, msg, send } = useUpload();
   return (
@@ -63,7 +68,7 @@ export function VideoUpload({ site }: { site: string }) {
         const fd = new FormData(e.currentTarget);
         fd.set("kind", "video");
         fd.set("site", site);
-        send(fd, () => form.current?.reset());
+        send(fd, () => form.current?.reset(), maxMB);
       }}
     >
       <h3>Add a video</h3>
@@ -72,7 +77,7 @@ export function VideoUpload({ site }: { site: string }) {
         <label>Label<input name="tag" maxLength={60} placeholder="e.g. Doctor explainer" /></label>
       </div>
       <div className="ad-grid2">
-        <label>Video (MP4, MOV or WebM, max 300 MB)<input name="file" type="file" accept="video/mp4,video/quicktime,video/webm" required /></label>
+        <label>Video (MP4 or WebM, max {maxMB} MB)<input name="file" type="file" accept="video/mp4,video/quicktime,video/webm" required /></label>
         <label>Cover image (optional)<input name="poster" type="file" accept="image/jpeg,image/png,image/webp" /></label>
       </div>
       {pct !== null && <progress max={100} value={pct}>{pct}%</progress>}
@@ -80,18 +85,20 @@ export function VideoUpload({ site }: { site: string }) {
         <button disabled={pct !== null}>{pct !== null ? `Uploading ${pct}%` : "Upload video"}</button>
         {msg && <span className="ad-msg">{msg}</span>}
       </div>
-      <p className="ad-hint">The server makes a light 6-second silent loop and a cover frame automatically (when ffmpeg is installed).</p>
+      <p className="ad-hint">{github
+        ? "Upload a short, light clip (a 6–10 second loop is ideal) plus a cover image. It's saved to GitHub and appears on the site in about 1–2 minutes."
+        : "The server makes a light 6-second silent loop and a cover frame automatically (when ffmpeg is installed)."}</p>
     </form>
   );
 }
 
-export function MediaUpload() {
+export function MediaUpload({ site, maxMB }: { site: string; maxMB: number }) {
   const form = useRef<HTMLFormElement>(null);
   const { pct, msg, send } = useUpload();
   return (
-    <form ref={form} className="ad-card ad-upload" onSubmit={(e) => { e.preventDefault(); const fd = new FormData(e.currentTarget); fd.set("kind", "media"); send(fd, () => form.current?.reset()); }}>
+    <form ref={form} className="ad-card ad-upload" onSubmit={(e) => { e.preventDefault(); const fd = new FormData(e.currentTarget); fd.set("kind", "media"); fd.set("site", site); send(fd, () => form.current?.reset(), maxMB); }}>
       <h3>Upload a photo or video</h3>
-      <label>JPG, PNG, WebP (max 12 MB) or MP4/WebM (max 300 MB)<input name="file" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" required /></label>
+      <label>JPG, PNG, WebP or MP4/WebM, max {Math.min(maxMB, 12)} MB for images, {maxMB} MB for video<input name="file" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" required /></label>
       {pct !== null && <progress max={100} value={pct} />}
       <div className="ad-row">
         <button disabled={pct !== null}>{pct !== null ? `Uploading ${pct}%` : "Upload"}</button>
@@ -107,7 +114,7 @@ export function CopyLink({ url }: { url: string }) {
   return <button type="button" className="ad-ghost" onClick={() => { navigator.clipboard.writeText(url); setDone(true); setTimeout(() => setDone(false), 1500); }}>{done ? "Copied ✓" : "Copy link"}</button>;
 }
 
-export function ResumeUpload() {
+export function ResumeUpload({ maxMB }: { maxMB: number }) {
   const { pct, msg, send } = useUpload();
   return (
     <form
@@ -116,11 +123,11 @@ export function ResumeUpload() {
         e.preventDefault();
         const fd = new FormData(e.currentTarget);
         fd.set("kind", "resume");
-        send(fd);
+        send(fd, undefined, maxMB);
       }}
     >
       <h3>Upload a new résumé</h3>
-      <label>PDF only, max 15 MB<input name="file" type="file" accept="application/pdf" required /></label>
+      <label>PDF only, max {maxMB} MB<input name="file" type="file" accept="application/pdf" required /></label>
       {pct !== null && <progress max={100} value={pct} />}
       <div className="ad-row">
         <button disabled={pct !== null}>{pct !== null ? `Uploading ${pct}%` : "Replace résumé"}</button>
@@ -201,7 +208,7 @@ function Field({ k, v, set, depth }: { k: string; v: J; set: (v: J) => void; dep
   return null;
 }
 
-export function ContentEditor({ site, initial }: { site: string; initial: { [k: string]: J } }) {
+export function ContentEditor({ site, initial, github = false }: { site: string; initial: { [k: string]: J }; github?: boolean }) {
   const [data, setData] = useState(initial);
   const [dirty, setDirty] = useState(false);
   const [state, action, pending] = useActionState(saveContentAction, null as null | { ok: boolean; at: number });
@@ -210,7 +217,7 @@ export function ContentEditor({ site, initial }: { site: string; initial: { [k: 
       <input type="hidden" name="site" value={site} />
       <input type="hidden" name="json" value={JSON.stringify(data)} />
       <div className="ad-savebar">
-        <span>{pending ? "Saving…" : dirty ? "Unsaved changes" : state?.ok ? "Saved ✓ — live on the site now" : state && !state.ok ? "Couldn't save" : "All changes saved"}</span>
+        <span>{pending ? "Saving…" : dirty ? "Unsaved changes" : state?.ok ? (github ? "Saved ✓ — the site updates in about 1–2 minutes" : "Saved ✓ — live on the site now") : state && !state.ok ? "Couldn't save" : "All changes saved"}</span>
         <button disabled={pending || !dirty}>Save changes</button>
       </div>
       {Object.entries(data).map(([k, v]) => (

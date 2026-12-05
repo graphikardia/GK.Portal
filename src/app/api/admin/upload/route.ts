@@ -6,7 +6,8 @@ import path from "node:path";
 import { promisify } from "node:util";
 import { isAdmin } from "@/lib/auth";
 import { sameOrigin } from "@/lib/http";
-import { addVideo, setFile, UPLOAD_DIR, type Site } from "@/lib/store";
+import { addVideo, GITHUB_MODE, setFile, UPLOAD_DIR, type Site } from "@/lib/store";
+import * as data from "@/lib/admin-data";
 
 export const runtime = "nodejs";
 const run = promisify(execFile);
@@ -46,6 +47,8 @@ export async function POST(req: Request) {
   const kind = String(f.get("kind"));
   const file = f.get("file");
   if (!(file instanceof File) || file.size === 0) return NextResponse.json({ error: "Choose a file" }, { status: 400 });
+
+  if (GITHUB_MODE) return githubUpload(kind, f, file);
 
   if (kind === "resume") {
     if (file.size > 15 * MB) return NextResponse.json({ error: "PDF must be under 15 MB" }, { status: 413 });
@@ -103,6 +106,48 @@ export async function POST(req: Request) {
     }
     addVideo({ site, title, tag, src, poster, original: original.media });
     return NextResponse.json({ ok: true });
+  }
+  return NextResponse.json({ error: "Unknown upload" }, { status: 400 });
+}
+
+/** On Vercel: validate, then commit the file to the site's GitHub repo. */
+async function githubUpload(kind: string, f: FormData, file: File) {
+  const max = data.MAX_UPLOAD_MB * MB;
+  if (file.size > max) return NextResponse.json({ error: `Files must be under ${data.MAX_UPLOAD_MB} MB here` }, { status: 413 });
+  const buf = Buffer.from(await file.arrayBuffer());
+  const type = sniff(buf);
+  const site: Site = f.get("site") === "gk" ? "gk" : "graphikardia";
+  const cleanName = file.name.replace(/[^\w.\- ]/g, "").slice(0, 100);
+  try {
+    if (kind === "resume") {
+      if (type !== "pdf") return NextResponse.json({ error: "That isn't a PDF" }, { status: 415 });
+      await data.setResume(buf, cleanName || "resume.pdf");
+      return NextResponse.json({ ok: true });
+    }
+    if (kind === "media") {
+      if (!type || type === "pdf") return NextResponse.json({ error: "Upload a JPG, PNG, WebP, MP4 or WebM file" }, { status: 415 });
+      const url = await data.addMedia(site, buf, type, cleanName || type);
+      return NextResponse.json({ ok: true, url });
+    }
+    if (kind === "video") {
+      const title = String(f.get("title") || "").trim().slice(0, 120);
+      const tag = String(f.get("tag") || "").trim().slice(0, 60);
+      if (!title) return NextResponse.json({ error: "Add a title" }, { status: 400 });
+      if (type !== "mp4" && type !== "webm") return NextResponse.json({ error: "Upload an MP4 or WebM video" }, { status: 415 });
+      let poster: { buf: Buffer; ext: string } | undefined;
+      const pf = f.get("poster");
+      if (pf instanceof File && pf.size > 0) {
+        const pb = Buffer.from(await pf.arrayBuffer());
+        const pt = sniff(pb);
+        if (!pt || !["jpg", "png", "webp"].includes(pt)) return NextResponse.json({ error: "Cover must be a JPG, PNG or WebP" }, { status: 415 });
+        poster = { buf: pb, ext: pt };
+      }
+      await data.addVideo(site, { title, tag }, { buf, ext: type }, poster);
+      return NextResponse.json({ ok: true });
+    }
+  } catch (e) {
+    console.error("github upload failed", e);
+    return NextResponse.json({ error: "Couldn't save to GitHub. Check the GITHUB_TOKEN setting in Vercel." }, { status: 502 });
   }
   return NextResponse.json({ error: "Unknown upload" }, { status: 400 });
 }

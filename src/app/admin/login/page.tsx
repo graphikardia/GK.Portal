@@ -8,10 +8,10 @@ export default async function LoginPage() {
   const ready = !!getAdmin();
   return (
     <main className="ad-center">
-      {READONLY ? (
+      {READONLY && !ready ? (
         <div className="ad-card ad-login">
           <h1>Admin is offline here</h1>
-          <p>This copy of the site is hosted read-only, so it can&apos;t save changes. The admin switches on when the site runs on your own server (see DEPLOY.md).</p>
+          <p>To switch it on here, add the admin settings to Vercel: run <code>npm run admin:vercel</code> on your computer and follow its steps (see docs/ADMIN-ON-VERCEL.md).</p>
         </div>
       ) : ready ? (
         <LoginForm />

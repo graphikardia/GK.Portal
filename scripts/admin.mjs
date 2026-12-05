@@ -9,9 +9,10 @@ import fs from "node:fs";
 import path from "node:path";
 import QRCode from "qrcode";
 
+const VERCEL = process.argv.includes("--vercel");
 const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(process.cwd(), ".data"));
-fs.mkdirSync(DATA_DIR, { recursive: true });
-const db = new DatabaseSync(path.join(DATA_DIR, "sites.db"));
+if (!VERCEL) fs.mkdirSync(DATA_DIR, { recursive: true });
+const db = VERCEL ? new DatabaseSync(":memory:") : new DatabaseSync(path.join(DATA_DIR, "sites.db"));
 db.exec(`CREATE TABLE IF NOT EXISTS admin (id INTEGER PRIMARY KEY CHECK (id = 1), email TEXT NOT NULL, pass_hash TEXT NOT NULL,
   totp_secret TEXT NOT NULL, totp_last_step INTEGER NOT NULL DEFAULT 0, updated_at INTEGER NOT NULL);
   CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL, ip_hash TEXT NOT NULL DEFAULT '');`);
@@ -61,7 +62,7 @@ function hash(pw) {
   return `scrypt$32768$${salt.toString("hex")}$${h.toString("hex")}`;
 }
 
-console.log("\n  Graphikardia admin setup  (data: " + DATA_DIR + ")\n");
+console.log(VERCEL ? "\n  Graphikardia admin setup for Vercel\n" : "\n  Graphikardia admin setup  (data: " + DATA_DIR + ")\n");
 const existing = db.prepare("SELECT email FROM admin WHERE id = 1").get();
 if (existing) console.log(`  An admin exists (${existing.email}). Continuing replaces the password and 2FA and signs out all devices.\n`);
 
@@ -84,10 +85,33 @@ console.log("\n  Scan this with your authenticator app:\n");
 console.log(await QRCode.toString(uri, { type: "terminal", small: true }));
 console.log(`  Or enter this setup key manually: ${secret.match(/.{1,4}/g).join(" ")}\n`);
 for (;;) {
-  const code = (await ask("  Enter the 6-digit code the app shows now: ")).replace(/\s/g, "");
+  const code = (await ask("  Enter the 6-digit code the app shows now: ")).replace(/\D/g, "");
+  if (code.length !== 6) {
+    console.log(code.length === 0
+      ? "  Nothing was received. Type the 6 digits from the app, then press Enter."
+      : `  Received ${code.length} digits; the code has exactly 6. Try again.`);
+    continue;
+  }
   const step = Math.floor(Date.now() / 30000);
-  if ([step - 1, step, step + 1].some((s) => totp(secret, s) === code)) break;
-  console.log("  That code didn't match. Check the phone's clock is set automatically and try again.");
+  if ([step - 2, step - 1, step, step + 1, step + 2].some((s) => totp(secret, s) === code)) break;
+  console.log(`  ${code} didn't match. Use the newest "Graphikardia Admin" entry in the app (delete older ones),`);
+  console.log("  and make sure the phone's date & time is set automatically. The QR code above is still valid.");
+}
+if (VERCEL) {
+  const out = path.join(process.cwd(), ".env.vercel-admin");
+  const lines = [
+    "# Paste each of these into Vercel → your project → Settings → Environment Variables (Production), then redeploy.",
+    "# Keep this file private and delete it afterwards. It is ignored by git.",
+    `ADMIN_EMAIL=${email}`,
+    `ADMIN_PASSWORD_HASH=${hash(pw)}`,
+    `ADMIN_TOTP_SECRET=${secret}`,
+    `SESSION_SECRET=${randomBytes(32).toString("base64url")}`,
+    "GITHUB_TOKEN=<your fine-grained GitHub token, see docs/ADMIN-ON-VERCEL.md>",
+  ];
+  fs.writeFileSync(out, lines.join("\n") + "\n", { mode: 0o600 });
+  console.log(`\n  Done. Your Vercel settings are saved in:\n    ${out}\n  Open it, copy each value into Vercel, redeploy, then delete the file.\n`);
+  rl.close();
+  process.exit(0);
 }
 db.prepare(
   `INSERT INTO admin (id, email, pass_hash, totp_secret, totp_last_step, updated_at) VALUES (1, ?, ?, ?, 0, ?)

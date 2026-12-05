@@ -1,0 +1,811 @@
+{
+  "site": "graphikardia",
+  "content": {
+    "seo": {
+      "title": "Graphikardia — Web Design, SEO & Digital Marketing Studio in Bangalore",
+      "description": "Graphikardia is a Bangalore web design and digital marketing studio for clinics, colleges and growing businesses: websites, branding, SEO, performance marketing, AI chatbots and reels.",
+      "keywords": "web design Bangalore, digital marketing agency Bangalore, healthcare marketing agency, hospital website design, college admissions marketing, SEO agency Bangalore, Instagram reels for doctors"
+    },
+    "studio": {
+      "name": "Graphikardia",
+      "city": "Bangalore",
+      "founded": 2023,
+      "email": "hello@graphikardia.com",
+      "instagram": "https://www.instagram.com/graphikardia",
+      "founderSite": "https://gk.graphikardia.com"
+    },
+    "hero": {
+      "kicker": "(Web · Search · Growth · AI) — a studio in Bangalore, est. 2023",
+      "lede": "We design websites people trust, get them found on search, and run the campaigns and reels that keep the enquiries coming. For clinics, colleges and founders who are better than their online presence makes them look."
+    },
+    "manifesto": "Most brands don't die loudly. They flatline: a website nobody finds, posts nobody stops for, ads that quietly leak budget. We bring the signal back with design people trust, search that finds them, campaigns that convert and stories that make a thumb stop.",
+    "vitals": [
+      {
+        "n": "01",
+        "title": "Website Development",
+        "reading": "STRUCTURE",
+        "lede": "Fast, accessible websites in Next.js and React, engineered around Core Web Vitals so a great design is also fast, searchable and easy to run.",
+        "includes": [
+          "Custom design and build, no locked templates",
+          "Mobile-first layouts",
+          "On-page SEO foundations",
+          "Analytics and conversion tracking",
+          "Hosting, deployment, a month of support"
+        ],
+        "wave": "sinus"
+      },
+      {
+        "n": "02",
+        "title": "Branding & Design",
+        "reading": "IDENTITY",
+        "lede": "Logos, identity systems and visual design that give a brand one consistent, professional voice across web, social and print.",
+        "includes": [
+          "Logo and brand mark",
+          "Colour and type system",
+          "Brand guidelines",
+          "Social template sets",
+          "Print collateral"
+        ],
+        "wave": "steady"
+      },
+      {
+        "n": "03",
+        "title": "Search Engine Optimization",
+        "reading": "VISIBILITY",
+        "lede": "Technical, on-page and local SEO. We fix what blocks visibility and build content around the search intent the data supports.",
+        "includes": [
+          "Technical audit and fixes",
+          "Keyword research by intent",
+          "On-page optimization",
+          "Local SEO and Google Business Profile",
+          "Monthly reporting on what changed"
+        ],
+        "wave": "climb"
+      },
+      {
+        "n": "04",
+        "title": "Performance Marketing",
+        "reading": "ACQUISITION",
+        "lede": "Paid campaigns across search and social, tracked to conversions, with honest reporting on spend, results and the changes that moved the numbers.",
+        "includes": [
+          "Google Ads: search, display, remarketing",
+          "Meta campaigns on Instagram and Facebook",
+          "Pixel and tag setup",
+          "Campaign landing pages",
+          "Cost-per-result reporting"
+        ],
+        "wave": "spike"
+      },
+      {
+        "n": "05",
+        "title": "AI Integration",
+        "reading": "AUTOMATION",
+        "lede": "Chatbots and workflow automations connected to your own data: answering questions, qualifying leads and booking appointments.",
+        "includes": [
+          "Chatbots trained on your content",
+          "Lead qualification and routing",
+          "Appointment and inquiry booking",
+          "CRM, email and WhatsApp connections",
+          "Conversation reporting"
+        ],
+        "wave": "square"
+      },
+      {
+        "n": "06",
+        "title": "Social Media & Reels",
+        "reading": "PRESENCE",
+        "lede": "Content calendars, design, short-video editing, publishing and community management, with per-platform strategy and real reporting.",
+        "includes": [
+          "Calendar tied to business goals",
+          "Design and reel editing",
+          "Captions in your brand voice",
+          "Publishing and community replies",
+          "Monthly growth reporting"
+        ],
+        "wave": "pulse"
+      },
+      {
+        "n": "07",
+        "title": "Digital Strategy",
+        "reading": "DIRECTION",
+        "lede": "A clear plan before spend: goals, KPIs, channel priorities, a 90-day roadmap and a measurement framework.",
+        "includes": [
+          "Audit of web, SEO and social",
+          "Goals and KPIs that fit the business",
+          "Channel and budget priorities",
+          "90-day roadmap with owners",
+          "Quarterly reviews"
+        ],
+        "wave": "noise"
+      }
+    ],
+    "cases": [
+      {
+        "id": "001",
+        "client": "Dr. Darshana Reddy",
+        "sector": "Healthcare · Internal Medicine",
+        "status": "Live",
+        "img": "/work/drdarshanareddy.jpg",
+        "url": "https://dr-darshana.graphikardia.com",
+        "brief": "A new Bangalore practice needed a clear, trustworthy presence and an easy way for patients to book.",
+        "treatment": "Conversion-focused site with an appointment flow, service pages, schema markup and local search optimisation.",
+        "notes": [
+          "Appointment booking",
+          "Structured data",
+          "Original service content"
+        ]
+      },
+      {
+        "id": "002",
+        "client": "Koshys Group of Institutions",
+        "sector": "Education · Admissions",
+        "status": "Live",
+        "img": "/work/kgi-admissions.jpg",
+        "url": "https://admissions.kgi.edu.in",
+        "brief": "A modern, mobile-first admissions site where programs are easy to find and inquiries simple to submit.",
+        "treatment": "Course listings, structured lead capture, campus information and an automated follow-up email flow.",
+        "notes": [
+          "Course finder",
+          "Lead capture",
+          "Automated follow-up"
+        ]
+      },
+      {
+        "id": "003",
+        "client": "Koshys Global Academia",
+        "sector": "Education · Programs",
+        "status": "Live",
+        "img": "/work/kga.jpg",
+        "url": "https://admissions.koshysglobalacademia.com",
+        "brief": "A distinct identity alongside KGI, while keeping the family brand consistent and inquiries reliable.",
+        "treatment": "Program finder, scholarship sections and a CRM-integrated inquiry system.",
+        "notes": [
+          "Program finder",
+          "CRM inquiries",
+          "Shared brand system"
+        ]
+      },
+      {
+        "id": "004",
+        "client": "Vruksho Health Care",
+        "sector": "Healthcare · Multi-specialty",
+        "status": "Concept",
+        "img": "/work/vruksho.jpg",
+        "brief": "Concept: how a clinic can feel advanced and trustworthy at once, with booking as the primary action.",
+        "treatment": "Specialty divisions, doctor profiles with timings, reviews as proof and WhatsApp booking throughout.",
+        "notes": [
+          "Doctor profiles",
+          "Booking paths",
+          "Reviews"
+        ]
+      },
+      {
+        "id": "005",
+        "client": "NB Trekkers",
+        "sector": "Travel · Adventure",
+        "status": "Concept",
+        "img": "/work/nbtrekkers.jpg",
+        "brief": "Concept: how a trekking outfit could present its trails, earn trust and move visitors toward booking.",
+        "treatment": "Filterable trail library, community proof, upcoming expeditions and a reservation flow.",
+        "notes": [
+          "Trail library",
+          "Community proof",
+          "Reservations"
+        ]
+      }
+    ],
+    "protocol": [
+      {
+        "k": "Check-up",
+        "v": "We study your business, audience and goals until we understand what your brand actually needs, not what a template assumes."
+      },
+      {
+        "k": "Diagnosis",
+        "v": "A digital strategy aligned to your objectives and budget, with KPIs agreed before a rupee is spent."
+      },
+      {
+        "k": "Treatment",
+        "v": "Design, build, campaigns and content, carried out with precision, craft and attention to detail."
+      },
+      {
+        "k": "Recovery",
+        "v": "We monitor, report and refine, continuously, so growth compounds instead of flatlining."
+      }
+    ],
+    "ward": {
+      "title": "Stories that stop the scroll.",
+      "lede": "We script, direct and edit short-form video for doctors, hospitals and brands: explainers that earn trust, hooks that earn the next three seconds, and edits that respect a patient's attention."
+    },
+    "founder": {
+      "name": "Geetha Gokula P",
+      "title": "Founder & Managing Director",
+      "photo": "/founder.jpg",
+      "paragraphs": [
+        "Graphikardia is led by Geetha Gokula P, Founder & Managing Director, who also leads social media for Koshys Group of Institutions and was previously Senior Graphic Designer & Video Editor at Altius Multi-speciality Hospital.",
+        "That mix of creative direction and hands-on marketing is why the studio speaks fluent healthcare and education, and why every engagement is measured against enquiries, not likes."
+      ],
+      "facts": [
+        "YUVA Summit India — Winner, 2024",
+        "RANVITA 2024 — Best Core Organizing Team",
+        "NCC ‘C’ Certificate"
+      ]
+    },
+    "faq": [
+      {
+        "q": "What does Graphikardia do?",
+        "a": "Graphikardia is a web design and digital marketing studio in Bangalore, India. It builds websites in Next.js and React, designs brand identities, runs SEO and performance marketing on Google and Meta, builds AI chatbots and automations, and produces short-form video and reels."
+      },
+      {
+        "q": "Who does Graphikardia work with?",
+        "a": "Mostly clinics, doctors and hospitals, schools and colleges, and founder-led local businesses in Bangalore and across India that need more qualified enquiries, not just more followers."
+      },
+      {
+        "q": "Does Graphikardia do healthcare marketing?",
+        "a": "Yes. Healthcare is the studio's main specialty: doctor websites with appointment booking, local SEO for clinics, patient-education reels and ad campaigns that follow medical advertising norms."
+      },
+      {
+        "q": "How do I start a project with Graphikardia?",
+        "a": "Send a message through the contact form or email hello@graphikardia.com. The studio replies within one working day with a free first reading of your website, search visibility and social presence."
+      },
+      {
+        "q": "Where is Graphikardia based?",
+        "a": "Graphikardia is based in Bangalore (Bengaluru), Karnataka, India, and works with clients remotely across India."
+      },
+      {
+        "q": "Who founded Graphikardia?",
+        "a": "Graphikardia was founded in 2023 by Geetha Gokula P (GK), a creative lead and digital marketer with an MBA in Digital Marketing & Business Analytics."
+      }
+    ],
+    "contact": {
+      "title": "Let's take your pulse.",
+      "lede": "Tell us where the brand is today and where it should be in a year. We reply within one working day with an honest first reading, free.",
+      "topics": [
+        "Website",
+        "Branding",
+        "SEO",
+        "Performance marketing",
+        "AI chatbot / automation",
+        "Social media & reels",
+        "Not sure yet"
+      ]
+    },
+    "caseStudies": [
+      {
+        "slug": "dr-darshana-reddy",
+        "client": "Dr. Darshana Reddy",
+        "sector": "Healthcare · Internal Medicine · Bengaluru",
+        "url": "https://dr-darshana.graphikardia.com",
+        "img": "/work/drdarshanareddy.jpg",
+        "summary": "A new practice website with online booking, then a 90-day social plan that doubled account views.",
+        "challenge": "A new Bangalore practice needed patients to find it, trust it and book, without a big budget or an existing audience. There was no website, and the Instagram account had little reach.",
+        "approach": [
+          "Built a conversion-focused website: clear service pages, an appointment flow on every page and plain-language answers to the questions patients ask before booking.",
+          "Added structured data and local search optimisation so the practice can appear for nearby searches.",
+          "Ran a 90-day Instagram plan: one consistent visual system, short educational reels and a regular posting rhythm.",
+          "Reviewed reach and profile activity every month, kept what worked and cut what didn't."
+        ],
+        "shipped": [
+          "Practice website with appointment booking",
+          "Service pages and structured data",
+          "90-day content plan",
+          "Reels and post templates"
+        ],
+        "results": [
+          {
+            "value": "12k → 24k",
+            "label": "Account views in 90 days"
+          },
+          {
+            "value": "+40%",
+            "label": "Unique reach"
+          },
+          {
+            "value": "4,000+",
+            "label": "Views per video, benchmark"
+          },
+          {
+            "value": "+100%",
+            "label": "Profile visits"
+          }
+        ],
+        "resultsNote": "Instagram figures from the account's own insights over the 90-day plan."
+      },
+      {
+        "slug": "koshys-admissions",
+        "client": "Koshys Group of Institutions & Koshys Global Academia",
+        "sector": "Education · Admissions · Bengaluru",
+        "url": "https://admissions.kgi.edu.in",
+        "img": "/work/kgi-admissions.jpg",
+        "summary": "Two mobile-first admissions sites where students find their program fast and every enquiry is followed up.",
+        "challenge": "Prospective students compare colleges on their phones in minutes. Programs were hard to find, enquiries were easy to lose, and the newer Koshys Global Academia needed its own identity without breaking the family brand.",
+        "approach": [
+          "Designed mobile-first admissions journeys around one question: which program is right for me?",
+          "Built a course finder for KGI and a program finder with scholarship sections for Koshys Global Academia.",
+          "Structured lead capture on both sites, connected to a CRM, with an automated follow-up email so no enquiry waits.",
+          "Kept a shared brand system so both institutions feel related but distinct."
+        ],
+        "shipped": [
+          "admissions.kgi.edu.in",
+          "admissions.koshysglobalacademia.com",
+          "Course and program finders",
+          "CRM-connected enquiry forms with automated follow-up"
+        ],
+        "results": [],
+        "resultsNote": "Both admissions sites are live. Enquiry numbers belong to the institutions and are shared on request."
+      }
+    ],
+    "testimonials": [],
+    "notes": [
+      {
+        "slug": "what-a-clinic-website-needs",
+        "title": "What a clinic website needs before it brings in patients",
+        "date": "2026-12-05",
+        "summary": "Seven things patients look for in the first minute, and what to fix first if your site gets visits but no bookings.",
+        "body": [
+          {
+            "h": "Start with the one action",
+            "p": "A clinic website has one job: help a nervous person book with you. Put a clear Book appointment button at the top of every page, and make it work on a phone with one thumb. Show the timings and the address right next to it."
+          },
+          {
+            "h": "Say who the doctor is",
+            "p": "Patients book doctors, not logos. Show the doctor's photo, qualifications, registration and the conditions they treat, in plain words. A short video introduction builds trust faster than a paragraph."
+          },
+          {
+            "h": "One page per service",
+            "p": "Someone searching for knee pain treatment in Jayanagar wants a page about knee pain, not a list of twenty services. A page per service, answering the questions patients ask, is also what helps you show up in Google."
+          },
+          {
+            "h": "Answer the worries",
+            "p": "Fees, waiting time, parking, insurance and what happens at the first visit. Answering these on the page stops the phone calls that never turn into bookings."
+          },
+          {
+            "h": "Be findable nearby",
+            "p": "Use the same clinic name, address and phone number on your website, Google Business Profile and directories. Add structured data so search engines understand you are a medical practice in a specific place."
+          },
+          {
+            "h": "Make it fast",
+            "p": "Most patients arrive on a phone, often on mobile data. Compress images, avoid heavy sliders and test the site on an average Android phone, not just a laptop."
+          },
+          {
+            "h": "Measure bookings, not visits",
+            "p": "Visits are only useful if they turn into appointments. Track how many people tap Book, call or message, and look at which pages they came from."
+          }
+        ]
+      },
+      {
+        "slug": "google-business-profile-for-doctors",
+        "title": "Google Business Profile for doctors: a practical checklist",
+        "date": "2026-12-05",
+        "summary": "The free listing that decides whether you appear in 'doctor near me' searches, and how to set it up properly.",
+        "body": [
+          {
+            "h": "Claim and verify",
+            "p": "Search for your clinic on Google Maps. If a listing exists, claim it; if not, create one at business.google.com and complete verification. Use the clinic's real name, with no extra keywords."
+          },
+          {
+            "h": "Choose the right categories",
+            "p": "Pick the most specific primary category (for example Pediatrician rather than Doctor), then add secondary categories for the other services you genuinely offer."
+          },
+          {
+            "h": "Get the basics exactly right",
+            "p": "Address, phone, website and hours must match your website exactly. Add holiday hours before every festival so patients don't arrive to a closed door."
+          },
+          {
+            "h": "Add real photos",
+            "p": "The entrance from the street, the reception, a consultation room and the doctor. Real photos help patients find you and feel comfortable before they arrive."
+          },
+          {
+            "h": "Ask for reviews the right way",
+            "p": "After a good visit, send a short message with your review link. Never offer anything in return and never write reviews yourself. Reply to every review politely, without sharing medical details."
+          },
+          {
+            "h": "Post and answer questions",
+            "p": "Post updates about camps, new services or timings, and answer the questions patients ask on your profile. An active profile tells Google and patients the clinic is open and cared for."
+          }
+        ]
+      },
+      {
+        "slug": "more-admission-enquiries-from-your-college-website",
+        "title": "How colleges can get more admission enquiries from their website",
+        "date": "2026-12-05",
+        "summary": "Students decide on their phones in minutes. Here is how to make the admissions journey short, clear and followed up.",
+        "body": [
+          {
+            "h": "Lead with programs",
+            "p": "Most visitors come to answer one question: do you have my course? Put a program finder on the home page, with filters for level, stream and duration."
+          },
+          {
+            "h": "One page per program",
+            "p": "Each program needs its own page: eligibility, fees or how to ask for them, duration, outcomes and placements, plus a clear Apply or Enquire button. These pages are also what ranks in search."
+          },
+          {
+            "h": "Keep the form short",
+            "p": "Name, phone or email and program of interest is enough to start. Ask for more later, once the student has heard back."
+          },
+          {
+            "h": "Reply within minutes",
+            "p": "Enquiries go cold quickly. Connect the form to a CRM or at least an automatic email that confirms receipt and tells the student what happens next."
+          },
+          {
+            "h": "Show campus life",
+            "p": "Short videos of classrooms, labs, hostels and events answer the questions parents ask. Keep them light so pages still load fast on mobile data."
+          },
+          {
+            "h": "Track every source",
+            "p": "Tag campaign links so you know which ads, posts and pages bring real enquiries, and put next year's budget where admissions actually came from."
+          }
+        ]
+      }
+    ],
+    "privacy": {
+      "title": "Privacy Policy",
+      "updated": "5 December 2026",
+      "intro": "This policy explains what personal data Graphikardia collects through graphikardia.com and gk.graphikardia.com, why, and what you can ask us to do with it. It is written to follow India's Digital Personal Data Protection Act 2023 and the IT Act 2000, and the GDPR where it applies.",
+      "sections": [
+        {
+          "h": "Who we are",
+          "p": [
+            "Graphikardia is a web design and digital marketing studio in Bengaluru, Karnataka, India. We decide how the personal data described here is used. Contact: hello@graphikardia.com."
+          ]
+        },
+        {
+          "h": "What we collect",
+          "p": [
+            "Contact form: your name, email address, organisation (optional), the topic you choose, your message and the page you sent it from. We use it only to reply to you.",
+            "Spam and abuse protection: to limit repeated messages we keep a one-way scrambled code made from your IP address, not the address itself. It can't be turned back into your IP address.",
+            "Server logs: like every website, the server may briefly log technical data such as IP address, browser and pages requested, to keep the site secure and working.",
+            "Visit statistics: if we measure visits, we use a privacy-friendly tool we host ourselves. It sets no cookies, stores no IP addresses and doesn't follow you to other websites."
+          ]
+        },
+        {
+          "h": "Cookies",
+          "p": [
+            "The public pages set no advertising or tracking cookies. Your browser remembers two small preferences on your own device: that you've already seen the intro animation, and whether you chose the light or dark theme. Neither is ever sent to us. The private admin area uses one essential sign-in cookie for the site owner only."
+          ]
+        },
+        {
+          "h": "How we use your data",
+          "p": [
+            "To answer your enquiry and, if you work with us, to discuss and deliver the work. We do not sell personal data, use it for advertising, or make automated decisions about you."
+          ]
+        },
+        {
+          "h": "Where it is stored and who sees it",
+          "p": [
+            "Enquiries are stored on the server that runs this website, or delivered to our inbox at hello@graphikardia.com. Only Graphikardia can read them, through a password- and two-factor-protected admin area. The company that hosts the website processes technical data on our behalf. We don't share your data with anyone else unless the law requires it."
+          ]
+        },
+        {
+          "h": "How long we keep it",
+          "p": [
+            "We keep enquiries for up to 24 months after our last contact, or longer if you become a client and the law requires records (for example tax records). You can ask us to delete your enquiry at any time."
+          ]
+        },
+        {
+          "h": "Your rights",
+          "p": [
+            "You can ask for a copy of your data, ask us to correct or delete it, withdraw consent, or complain. Email hello@graphikardia.com and we'll respond within 30 days, free of charge. In India you can also approach the Data Protection Board of India; in the UK or EU, your data protection authority."
+          ]
+        },
+        {
+          "h": "Security",
+          "p": [
+            "The sites are served over HTTPS with strict security headers. The admin area needs a password and a code from an authenticator app, locks after repeated failed attempts and keeps no plain-text passwords."
+          ]
+        },
+        {
+          "h": "Children",
+          "p": [
+            "Our services are for businesses and professionals. We don't knowingly collect data from anyone under 18."
+          ]
+        },
+        {
+          "h": "Grievance officer",
+          "p": [
+            "For any privacy concern, write to our grievance officer at hello@graphikardia.com (Graphikardia, Bengaluru, Karnataka, India). We will respond within 30 days."
+          ]
+        },
+        {
+          "h": "Changes",
+          "p": [
+            "If we change this policy, we'll update the date at the top of this page."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of Use",
+      "updated": "5 December 2026",
+      "intro": "These terms cover your use of graphikardia.com and, in general terms, how we work with clients. Each project also has its own written proposal or agreement, which takes priority.",
+      "sections": [
+        {
+          "h": "Our services",
+          "p": [
+            "Graphikardia provides web design and development, branding, search engine optimisation, performance marketing, AI integration, social media and video. Scope, timeline, fees and payment milestones for each project are set out in a written proposal."
+          ]
+        },
+        {
+          "h": "Using this website",
+          "p": [
+            "Use the site lawfully. Don't try to disrupt it, probe it for weaknesses without telling us first, or copy our case studies and designs to present as your own."
+          ]
+        },
+        {
+          "h": "Your responsibilities as a client",
+          "p": [
+            "Provide accurate information, the access we need and timely feedback. You're responsible for making sure the content you give us doesn't infringe anyone else's rights. We'll decline work that is unlawful or misleading, including health claims that can't be supported."
+          ]
+        },
+        {
+          "h": "Ownership",
+          "p": [
+            "Once paid in full, the designs, code and content we create for you are yours to use, unless the proposal says otherwise. Our proposals, audits and internal tools remain ours. We may show finished work in our portfolio unless you ask us in writing not to."
+          ]
+        },
+        {
+          "h": "Payments",
+          "p": [
+            "Fees and milestones are in each proposal. Payments for completed milestones are generally non-refundable. Nothing here removes any right you have under India's Consumer Protection Act 2019 or other law that applies to you."
+          ]
+        },
+        {
+          "h": "Results",
+          "p": [
+            "Search rankings, reach and sales depend on things outside our control, such as platform algorithms and markets. We share honest estimates, not guarantees. Results shown on this site are real results from specific projects; yours will differ."
+          ]
+        },
+        {
+          "h": "Liability",
+          "p": [
+            "To the extent the law allows, we aren't liable for indirect or consequential losses, and our total liability for any claim is limited to the fees you paid for the work concerned."
+          ]
+        },
+        {
+          "h": "Law",
+          "p": [
+            "These terms are governed by the laws of India, and the courts of Bengaluru, Karnataka have jurisdiction."
+          ]
+        },
+        {
+          "h": "Contact",
+          "p": [
+            "Questions about these terms: hello@graphikardia.com."
+          ]
+        }
+      ]
+    },
+    "languages": {
+      "kn": {
+        "lang": "kn-IN",
+        "label": "ಕನ್ನಡ",
+        "title": "ಗ್ರಾಫಿಕಾರ್ಡಿಯಾ — ಬೆಂಗಳೂರಿನ ವೆಬ್‌ಸೈಟ್ ಮತ್ತು ಡಿಜಿಟಲ್ ಮಾರ್ಕೆಟಿಂಗ್ ಸ್ಟುಡಿಯೋ",
+        "description": "ಕ್ಲಿನಿಕ್‌ಗಳು, ಆಸ್ಪತ್ರೆಗಳು, ಕಾಲೇಜುಗಳು ಮತ್ತು ಉದ್ಯಮಿಗಳಿಗೆ ವೆಬ್‌ಸೈಟ್, SEO, ಜಾಹೀರಾತು, ರೀಲ್ಸ್ ಮತ್ತು AI ಸೇವೆಗಳು — ಬೆಂಗಳೂರು.",
+        "headline": "ಜೀವಂತಿಕೆಯಿರುವ ಬ್ರ್ಯಾಂಡ್‌ಗಳು.",
+        "lede": "ಜನರು ನಂಬುವ ವೆಬ್‌ಸೈಟ್‌ಗಳನ್ನು ನಾವು ವಿನ್ಯಾಸಗೊಳಿಸುತ್ತೇವೆ, ಅವು ಗೂಗಲ್‌ನಲ್ಲಿ ಕಾಣಿಸುವಂತೆ ಮಾಡುತ್ತೇವೆ, ಮತ್ತು ವಿಚಾರಣೆಗಳನ್ನು ತರುವ ಜಾಹೀರಾತು ಹಾಗೂ ರೀಲ್ಸ್‌ಗಳನ್ನು ನಡೆಸುತ್ತೇವೆ. ಕ್ಲಿನಿಕ್‌ಗಳು, ಕಾಲೇಜುಗಳು ಮತ್ತು ಉದ್ಯಮಿಗಳಿಗಾಗಿ.",
+        "servicesTitle": "ನಮ್ಮ ಸೇವೆಗಳು",
+        "services": [
+          {
+            "t": "ವೆಬ್‌ಸೈಟ್ ಅಭಿವೃದ್ಧಿ",
+            "d": "ವೇಗವಾದ, ಮೊಬೈಲ್‌ಗೆ ಹೊಂದುವ, ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಮತ್ತು ವಿಚಾರಣೆ ಸೌಲಭ್ಯವಿರುವ ವೆಬ್‌ಸೈಟ್‌ಗಳು."
+          },
+          {
+            "t": "ಬ್ರ್ಯಾಂಡಿಂಗ್ ಮತ್ತು ವಿನ್ಯಾಸ",
+            "d": "ಲೋಗೋ, ಬಣ್ಣ, ಅಕ್ಷರಶೈಲಿ ಮತ್ತು ನಿಮ್ಮ ಬ್ರ್ಯಾಂಡ್‌ನ ಧ್ವನಿ."
+          },
+          {
+            "t": "ಸರ್ಚ್ ಎಂಜಿನ್ ಆಪ್ಟಿಮೈಸೇಶನ್ (SEO)",
+            "d": "ಗೂಗಲ್ ಮತ್ತು ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ಹತ್ತಿರದ ಜನರಿಗೆ ಕಾಣಿಸಲು."
+          },
+          {
+            "t": "ಪರ್ಫಾರ್ಮೆನ್ಸ್ ಮಾರ್ಕೆಟಿಂಗ್",
+            "d": "ಗೂಗಲ್ ಮತ್ತು ಮೆಟಾ ಜಾಹೀರಾತುಗಳು, ಪ್ರತಿಯೊಂದು ರೂಪಾಯಿಯ ಸ್ಪಷ್ಟ ವರದಿಯೊಂದಿಗೆ."
+          },
+          {
+            "t": "AI ಸಂಯೋಜನೆ",
+            "d": "ಚಾಟ್‌ಬಾಟ್‌ಗಳು ಮತ್ತು ಸ್ವಯಂಚಾಲಿತ ಫಾಲೋ-ಅಪ್‌ಗಳು."
+          },
+          {
+            "t": "ಸೋಶಿಯಲ್ ಮೀಡಿಯಾ ಮತ್ತು ರೀಲ್ಸ್",
+            "d": "ಜನರು ಕೊನೆಯವರೆಗೂ ನೋಡುವ ವೀಡಿಯೊಗಳು."
+          }
+        ],
+        "faqTitle": "ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳು",
+        "faq": [
+          {
+            "q": "ಗ್ರಾಫಿಕಾರ್ಡಿಯಾ ಎಲ್ಲಿದೆ?",
+            "a": "ಕರ್ನಾಟಕದ ಬೆಂಗಳೂರಿನಲ್ಲಿ. ನಾವು ಭಾರತದಾದ್ಯಂತ ಗ್ರಾಹಕರೊಂದಿಗೆ ಕೆಲಸ ಮಾಡುತ್ತೇವೆ."
+          },
+          {
+            "q": "ನೀವು ಕ್ಲಿನಿಕ್‌ಗಳು ಮತ್ತು ಆಸ್ಪತ್ರೆಗಳೊಂದಿಗೆ ಕೆಲಸ ಮಾಡುತ್ತೀರಾ?",
+            "a": "ಹೌದು. ಆರೋಗ್ಯ ಮತ್ತು ಶಿಕ್ಷಣ ಕ್ಷೇತ್ರಗಳು ನಮ್ಮ ಮುಖ್ಯ ಪರಿಣತಿ."
+          },
+          {
+            "q": "ಪ್ರಾಜೆಕ್ಟ್ ಹೇಗೆ ಪ್ರಾರಂಭಿಸುವುದು?",
+            "a": "ಕೆಳಗಿನ ಇಮೇಲ್‌ಗೆ ಬರೆಯಿರಿ. ಒಂದು ಕೆಲಸದ ದಿನದೊಳಗೆ ಉಚಿತ ಪ್ರಾಥಮಿಕ ಪರಿಶೀಲನೆಯೊಂದಿಗೆ ಉತ್ತರಿಸುತ್ತೇವೆ."
+          }
+        ],
+        "ctaTitle": "ನಿಮ್ಮ ಬ್ರ್ಯಾಂಡ್‌ನ ನಾಡಿ ಪರೀಕ್ಷಿಸೋಣ.",
+        "ctaText": "ನಿಮ್ಮ ಬ್ರ್ಯಾಂಡ್ ಈಗ ಎಲ್ಲಿದೆ ಮತ್ತು ಒಂದು ವರ್ಷದಲ್ಲಿ ಎಲ್ಲಿರಬೇಕು ಎಂದು ತಿಳಿಸಿ. ನೀವು ಕನ್ನಡ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಬರೆಯಬಹುದು.",
+        "emailLabel": "ಇಮೇಲ್ ಮಾಡಿ",
+        "englishLink": "Read in English"
+      },
+      "hi": {
+        "lang": "hi-IN",
+        "label": "हिन्दी",
+        "title": "ग्राफ़िकार्डिया — बेंगलुरु का वेबसाइट और डिजिटल मार्केटिंग स्टूडियो",
+        "description": "क्लिनिक, अस्पताल, कॉलेज और उद्यमियों के लिए वेबसाइट, SEO, विज्ञापन, रील्स और AI सेवाएँ — बेंगलुरु।",
+        "headline": "ब्रांड्स जिनमें जान हो।",
+        "lede": "हम ऐसी वेबसाइटें बनाते हैं जिन पर लोग भरोसा करें, उन्हें गूगल पर दिखाते हैं, और ऐसे विज्ञापन व रील्स चलाते हैं जो पूछताछ लाते रहें। क्लिनिक, कॉलेज और उद्यमियों के लिए।",
+        "servicesTitle": "हमारी सेवाएँ",
+        "services": [
+          {
+            "t": "वेबसाइट डेवलपमेंट",
+            "d": "तेज़, मोबाइल-फ्रेंडली वेबसाइटें, अपॉइंटमेंट और पूछताछ की सुविधा के साथ।"
+          },
+          {
+            "t": "ब्रांडिंग और डिज़ाइन",
+            "d": "लोगो, रंग, टाइपोग्राफी और आपके ब्रांड की आवाज़।"
+          },
+          {
+            "t": "सर्च इंजन ऑप्टिमाइज़ेशन (SEO)",
+            "d": "गूगल और गूगल मैप्स पर आस-पास के लोगों को दिखने के लिए।"
+          },
+          {
+            "t": "परफ़ॉर्मेंस मार्केटिंग",
+            "d": "गूगल और मेटा विज्ञापन, हर रुपये की साफ़ रिपोर्ट के साथ।"
+          },
+          {
+            "t": "AI इंटीग्रेशन",
+            "d": "चैटबॉट और अपने-आप होने वाले फ़ॉलो-अप।"
+          },
+          {
+            "t": "सोशल मीडिया और रील्स",
+            "d": "ऐसे वीडियो जिन्हें लोग आख़िर तक देखें।"
+          }
+        ],
+        "faqTitle": "अक्सर पूछे जाने वाले सवाल",
+        "faq": [
+          {
+            "q": "ग्राफ़िकार्डिया कहाँ है?",
+            "a": "बेंगलुरु, कर्नाटक में। हम पूरे भारत के ग्राहकों के साथ काम करते हैं।"
+          },
+          {
+            "q": "क्या आप क्लिनिक और अस्पतालों के साथ काम करते हैं?",
+            "a": "हाँ। स्वास्थ्य और शिक्षा हमारे मुख्य क्षेत्र हैं।"
+          },
+          {
+            "q": "प्रोजेक्ट कैसे शुरू करें?",
+            "a": "नीचे दिए ईमेल पर लिखें। हम एक कार्य-दिवस के भीतर एक मुफ़्त शुरुआती आकलन के साथ जवाब देंगे।"
+          }
+        ],
+        "ctaTitle": "आइए आपके ब्रांड की नब्ज़ देखें।",
+        "ctaText": "बताइए आपका ब्रांड आज कहाँ है और एक साल में कहाँ होना चाहिए। आप हिन्दी या अंग्रेज़ी में लिख सकते हैं।",
+        "emailLabel": "ईमेल करें",
+        "englishLink": "Read in English"
+      }
+    }
+  },
+  "videos": [
+    {
+      "id": 1,
+      "title": "Allergies",
+      "tag": "Doctor explainer",
+      "src": "/reels/reel-02.mp4",
+      "poster": "/reels/reel-02.jpg",
+      "visible": 1
+    },
+    {
+      "id": 2,
+      "title": "Inside the OT",
+      "tag": "Neurosurgery",
+      "src": "/reels/reel-03.mp4",
+      "poster": "/reels/reel-03.jpg",
+      "visible": 1
+    },
+    {
+      "id": 3,
+      "title": "Hunger",
+      "tag": "B-roll hook",
+      "src": "/reels/reel-12.mp4",
+      "poster": "/reels/reel-12.jpg",
+      "visible": 1
+    },
+    {
+      "id": 4,
+      "title": "Weak bones",
+      "tag": "Lifestyle medicine",
+      "src": "/reels/reel-08.mp4",
+      "poster": "/reels/reel-08.jpg",
+      "visible": 1
+    },
+    {
+      "id": 5,
+      "title": "Brain tumour",
+      "tag": "Neurosurgery",
+      "src": "/reels/reel-16.mp4",
+      "poster": "/reels/reel-16.jpg",
+      "visible": 1
+    },
+    {
+      "id": 6,
+      "title": "Dr. Google",
+      "tag": "Doctor explainer",
+      "src": "/reels/reel-09.mp4",
+      "poster": "/reels/reel-09.jpg",
+      "visible": 1
+    },
+    {
+      "id": 7,
+      "title": "Hangover",
+      "tag": "B-roll hook",
+      "src": "/reels/reel-15.mp4",
+      "poster": "/reels/reel-15.jpg",
+      "visible": 1
+    },
+    {
+      "id": 8,
+      "title": "Migraine",
+      "tag": "Doctor explainer",
+      "src": "/reels/reel-20.mp4",
+      "poster": "/reels/reel-20.jpg",
+      "visible": 1
+    },
+    {
+      "id": 9,
+      "title": "Low battery",
+      "tag": "B-roll hook",
+      "src": "/reels/reel-05.mp4",
+      "poster": "/reels/reel-05.jpg",
+      "visible": 1
+    },
+    {
+      "id": 10,
+      "title": "Syringomyelia",
+      "tag": "Neurosurgery",
+      "src": "/reels/reel-17.mp4",
+      "poster": "/reels/reel-17.jpg",
+      "visible": 1
+    },
+    {
+      "id": 11,
+      "title": "Even without",
+      "tag": "Brand film",
+      "src": "/reels/reel-11.mp4",
+      "poster": "/reels/reel-11.jpg",
+      "visible": 1
+    },
+    {
+      "id": 12,
+      "title": "That sudden crack",
+      "tag": "Doctor explainer",
+      "src": "/reels/reel-10.mp4",
+      "poster": "/reels/reel-10.jpg",
+      "visible": 1
+    },
+    {
+      "id": 13,
+      "title": "It is usually",
+      "tag": "Hospital",
+      "src": "/reels/reel-18.mp4",
+      "poster": "/reels/reel-18.jpg",
+      "visible": 1
+    },
+    {
+      "id": 14,
+      "title": "Joint pain",
+      "tag": "Doctor explainer",
+      "src": "/reels/reel-07.mp4",
+      "poster": "/reels/reel-07.jpg",
+      "visible": 1
+    },
+    {
+      "id": 15,
+      "title": "Self-discipline",
+      "tag": "Lifestyle",
+      "src": "/reels/reel-13.mp4",
+      "poster": "/reels/reel-13.jpg",
+      "visible": 1
+    }
+  ],
+  "files": {}
+}

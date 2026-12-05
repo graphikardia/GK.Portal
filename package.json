@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "admin:setup": "node --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/admin.mjs"
+    "admin:setup": "node --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/admin.mjs",
+    "admin:vercel": "node scripts/admin.mjs --vercel"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

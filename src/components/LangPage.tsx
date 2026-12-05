@@ -1,6 +1,7 @@
 import type { LangPage as L } from "@/data/extra";
 import { SITE_URL } from "@/lib/seo";
 import { Ld } from "./Page";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function LangPage({ d }: { d: L }) {
   return (
@@ -12,7 +13,7 @@ export function LangPage({ d }: { d: L }) {
         <nav className="mono lang-switch" aria-label="Language">
           <a href="/" hrefLang="en">English</a> · <a href="/kn" hrefLang="kn">ಕನ್ನಡ</a> · <a href="/hi" hrefLang="hi">हिन्दी</a>
         </nav>
-        <a href="#contact" className="nav-cta">{d.emailLabel}</a>
+        <div className="nav-right"><ThemeToggle /><a href="#contact" className="nav-cta">{d.emailLabel}</a></div>
       </header>
       <h1 className="svc-title">{d.headline}</h1>
       <p className="svc-lede">{d.lede}</p>
