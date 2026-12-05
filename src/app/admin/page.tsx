@@ -192,7 +192,7 @@ async function Media({ site }: { site: Site }) {
   return (
     <section>
       <h1>Photos &amp; media <small>{SITE_LABEL[site]} · {items.length} files</small></h1>
-      <MediaUpload site={site} maxMB={data.MAX_UPLOAD_MB} />
+      <MediaUpload site={site} maxMB={data.MAX_UPLOAD_MB} github={GH} />
       <ul className="ad-vids">
         {items.map((m) => (
           <li key={m.key} className="ad-card ad-vid">
@@ -233,7 +233,7 @@ async function Resume() {
           <p>No résumé uploaded. The download button is hidden on the site until you add one.</p>
         )}
       </div>
-      <ResumeUpload maxMB={GH ? 4 : 15} />
+      <ResumeUpload maxMB={15} github={GH} />
     </section>
   );
 }

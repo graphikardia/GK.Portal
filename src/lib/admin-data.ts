@@ -12,8 +12,9 @@ import { commit, inboxDelete, inboxList, inboxUpdate, rawUrl, readJson, REPOS, t
  *    and Vercel publishes it in a minute or two. Enquiries live in a private inbox repo. */
 
 export const MODE = GITHUB_MODE ? "github" : "server";
-/** Vercel rejects request bodies over ~4.5 MB, so uploads are capped there. */
-export const MAX_UPLOAD_MB = GITHUB_MODE ? 4 : 300;
+/** On Vercel uploads go up in 3 MB pieces; GitHub warns about files over 50 MB, so videos stay under 40 MB there. */
+export const MAX_UPLOAD_MB = GITHUB_MODE ? 40 : 300;
+export const PIECE_BYTES = 3 * 1024 * 1024;
 
 export type AdminVideo = { id: number; title: string; tag: string; src: string; poster: string; visible: number };
 export type AdminFile = { key: string; path: string; name: string; size: number; updated_at: number };

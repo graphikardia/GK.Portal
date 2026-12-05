@@ -117,7 +117,7 @@ export const privacy: LegalDoc = {
   title: "Privacy Policy",
   updated: "5 December 2026",
   intro:
-    "This policy explains what personal data Graphikardia collects through graphikardia.com and gk.graphikardia.com, why, and what you can ask us to do with it. It is written to follow India's Digital Personal Data Protection Act 2023 and the IT Act 2000, and the GDPR where it applies.",
+    "This policy explains what personal data Graphikardia collects through graphikardia.com and gokula.graphikardia.com, why, and what you can ask us to do with it. It is written to follow India's Digital Personal Data Protection Act 2023 and the IT Act 2000, and the GDPR where it applies.",
   sections: [
     { h: "Who we are", p: ["Graphikardia is a web design and digital marketing studio in Bengaluru, Karnataka, India. We decide how the personal data described here is used. Contact: hello@graphikardia.com."] },
     {

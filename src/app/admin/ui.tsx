@@ -25,11 +25,13 @@ export function LoginForm() {
 }
 
 /* ───────── uploads with progress ───────── */
+const PIECE = 3 * 1024 * 1024; // must match PIECE_BYTES on the server
+
 function useUpload() {
   const router = useRouter();
   const [pct, setPct] = useState<number | null>(null);
   const [msg, setMsg] = useState("");
-  function send(fd: FormData, done?: () => void, maxMB = 300) {
+  async function send(fd: FormData, done?: () => void, maxMB = 300, site = "graphikardia", PIECES = false) {
     const big = [...fd.values()].find((v) => v instanceof File && v.size > maxMB * 1024 * 1024) as File | undefined;
     if (big) {
       setMsg(`${big.name} is ${(big.size / 1048576).toFixed(1)} MB; the limit here is ${maxMB} MB. Export a shorter or smaller version.`);
@@ -37,6 +39,44 @@ function useUpload() {
     }
     setMsg("");
     setPct(0);
+    if (PIECES) {
+      // Vercel: send each file in 3 MB pieces (stored on GitHub), then one small request that saves it.
+      try {
+        const files = [...fd.entries()].filter(([, v]) => v instanceof File && v.size > 0) as [string, File][];
+        const total = files.reduce((n, [, f]) => n + f.size, 0) || 1;
+        let sent = 0;
+        for (const [name, file] of files) {
+          const shas: string[] = [];
+          for (let at = 0; at < file.size; at += PIECE) {
+            const part = file.slice(at, at + PIECE);
+            let r: Response | null = null;
+            for (let tries = 0; tries < 3 && !r?.ok; tries++) r = await fetch(`/api/admin/upload/piece?site=${site}`, { method: "POST", body: part, headers: { "Content-Type": "application/octet-stream" } });
+            const j = await r!.json().catch(() => ({}));
+            if (!r!.ok || !j.sha) throw new Error(j.error || `Upload failed (${r!.status})`);
+            shas.push(j.sha);
+            sent += part.size;
+            setPct(Math.min(99, Math.round((sent / total) * 100)));
+          }
+          fd.delete(name);
+          fd.set(`${name}Pieces`, JSON.stringify(shas));
+          fd.set(`${name}Name`, file.name);
+        }
+        for (const [k, v] of [...fd.entries()]) if (v instanceof File) fd.delete(k);
+        setMsg("Saving to GitHub…");
+        const r = await fetch("/api/admin/upload", { method: "POST", body: fd });
+        const j = await r.json().catch(() => ({}));
+        setPct(null);
+        if (r.ok && j.ok) {
+          setMsg("Saved ✓ — live on the site in about 1–2 minutes");
+          done?.();
+          router.refresh();
+        } else setMsg(j.error || `Upload failed (${r.status})`);
+      } catch (e) {
+        setPct(null);
+        setMsg(e instanceof Error ? e.message : "Network error");
+      }
+      return;
+    }
     const x = new XMLHttpRequest();
     x.open("POST", "/api/admin/upload");
     x.upload.onprogress = (e) => e.lengthComputable && setPct(Math.round((e.loaded / e.total) * 100));
@@ -68,7 +108,7 @@ export function VideoUpload({ site, maxMB, github }: { site: string; maxMB: numb
         const fd = new FormData(e.currentTarget);
         fd.set("kind", "video");
         fd.set("site", site);
-        send(fd, () => form.current?.reset(), maxMB);
+        send(fd, () => form.current?.reset(), maxMB, site, github);
       }}
     >
       <h3>Add a video</h3>
@@ -86,17 +126,17 @@ export function VideoUpload({ site, maxMB, github }: { site: string; maxMB: numb
         {msg && <span className="ad-msg">{msg}</span>}
       </div>
       <p className="ad-hint">{github
-        ? "Upload a short, light clip (a 6–10 second loop is ideal) plus a cover image. It's saved to GitHub and appears on the site in about 1–2 minutes."
+        ? `Up to ${maxMB} MB. Short, light clips load fastest for visitors (a 6–10 second loop is ideal); add a cover image so it looks right before it plays. Saved to GitHub, live in about 1–2 minutes.`
         : "The server makes a light 6-second silent loop and a cover frame automatically (when ffmpeg is installed)."}</p>
     </form>
   );
 }
 
-export function MediaUpload({ site, maxMB }: { site: string; maxMB: number }) {
+export function MediaUpload({ site, maxMB, github = false }: { site: string; maxMB: number; github?: boolean }) {
   const form = useRef<HTMLFormElement>(null);
   const { pct, msg, send } = useUpload();
   return (
-    <form ref={form} className="ad-card ad-upload" onSubmit={(e) => { e.preventDefault(); const fd = new FormData(e.currentTarget); fd.set("kind", "media"); fd.set("site", site); send(fd, () => form.current?.reset(), maxMB); }}>
+    <form ref={form} className="ad-card ad-upload" onSubmit={(e) => { e.preventDefault(); const fd = new FormData(e.currentTarget); fd.set("kind", "media"); fd.set("site", site); send(fd, () => form.current?.reset(), maxMB, site, github); }}>
       <h3>Upload a photo or video</h3>
       <label>JPG, PNG, WebP or MP4/WebM, max {Math.min(maxMB, 12)} MB for images, {maxMB} MB for video<input name="file" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" required /></label>
       {pct !== null && <progress max={100} value={pct} />}
@@ -114,7 +154,7 @@ export function CopyLink({ url }: { url: string }) {
   return <button type="button" className="ad-ghost" onClick={() => { navigator.clipboard.writeText(url); setDone(true); setTimeout(() => setDone(false), 1500); }}>{done ? "Copied ✓" : "Copy link"}</button>;
 }
 
-export function ResumeUpload({ maxMB }: { maxMB: number }) {
+export function ResumeUpload({ maxMB, github = false }: { maxMB: number; github?: boolean }) {
   const { pct, msg, send } = useUpload();
   return (
     <form
@@ -123,7 +163,7 @@ export function ResumeUpload({ maxMB }: { maxMB: number }) {
         e.preventDefault();
         const fd = new FormData(e.currentTarget);
         fd.set("kind", "resume");
-        send(fd, undefined, maxMB);
+        send(fd, undefined, maxMB, "gk", github);
       }}
     >
       <h3>Upload a new résumé</h3>

@@ -7,7 +7,7 @@ export const studio = {
   founded: 2023,
   email: "hello@graphikardia.com",
   instagram: "https://www.instagram.com/graphikardia",
-  founderSite: "https://gk.graphikardia.com",
+  founderSite: "https://gokula.graphikardia.com",
 };
 
 export type Vital = {

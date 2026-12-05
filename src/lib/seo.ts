@@ -23,7 +23,7 @@ export function orgGraph(c: GraphikardiaContent) {
         foundingDate: String(c.studio.founded),
         areaServed: [{ "@type": "City", name: "Bengaluru" }, { "@type": "Country", name: "India" }],
         address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressRegion: "Karnataka", addressCountry: "IN" },
-        founder: { "@type": "Person", "@id": "https://gk.graphikardia.com/#person", name: c.founder.name, url: c.studio.founderSite },
+        founder: { "@type": "Person", "@id": "https://gokula.graphikardia.com/#person", name: c.founder.name, url: c.studio.founderSite },
         sameAs: [c.studio.instagram, c.studio.founderSite],
         knowsAbout: ["Web design", "Next.js", "Search engine optimization", "Healthcare marketing", "Performance marketing", "Instagram reels", "AI chatbots"],
         hasOfferCatalog: {

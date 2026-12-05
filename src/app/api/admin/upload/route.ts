@@ -8,8 +8,10 @@ import { isAdmin } from "@/lib/auth";
 import { sameOrigin } from "@/lib/http";
 import { addVideo, GITHUB_MODE, setFile, UPLOAD_DIR, type Site } from "@/lib/store";
 import * as data from "@/lib/admin-data";
+import { getPiece, REPOS } from "@/lib/github";
 
 export const runtime = "nodejs";
+export const maxDuration = 120; // joining and saving a 40 MB video to GitHub takes a while
 const run = promisify(execFile);
 const MB = 1024 * 1024;
 
@@ -45,10 +47,9 @@ export async function POST(req: Request) {
   if (!(await sameOrigin())) return NextResponse.json({ error: "Bad origin" }, { status: 403 });
   const f = await req.formData();
   const kind = String(f.get("kind"));
+  if (GITHUB_MODE) return githubUpload(kind, f);
   const file = f.get("file");
   if (!(file instanceof File) || file.size === 0) return NextResponse.json({ error: "Choose a file" }, { status: 400 });
-
-  if (GITHUB_MODE) return githubUpload(kind, f, file);
 
   if (kind === "resume") {
     if (file.size > 15 * MB) return NextResponse.json({ error: "PDF must be under 15 MB" }, { status: 413 });
@@ -111,21 +112,35 @@ export async function POST(req: Request) {
 }
 
 /** On Vercel: validate, then commit the file to the site's GitHub repo. */
-async function githubUpload(kind: string, f: FormData, file: File) {
-  const max = data.MAX_UPLOAD_MB * MB;
-  if (file.size > max) return NextResponse.json({ error: `Files must be under ${data.MAX_UPLOAD_MB} MB here` }, { status: 413 });
-  const buf = Buffer.from(await file.arrayBuffer());
-  const type = sniff(buf);
+async function githubUpload(kind: string, f: FormData) {
   const site: Site = f.get("site") === "gk" ? "gk" : "graphikardia";
-  const cleanName = file.name.replace(/[^\w.\- ]/g, "").slice(0, 100);
+  // Files arrive as a list of pieces already stored on GitHub (see ./piece); join them back together here.
+  const join = async (field: string): Promise<{ buf: Buffer; name: string } | null> => {
+    let shas: unknown;
+    try { shas = JSON.parse(String(f.get(`${field}Pieces`) || "[]")); } catch { return null; }
+    const maxPieces = Math.ceil((data.MAX_UPLOAD_MB * MB) / data.PIECE_BYTES);
+    if (!Array.isArray(shas) || shas.length === 0 || shas.length > maxPieces || !shas.every((s) => typeof s === "string")) return null;
+    const parts: Buffer[] = [];
+    for (const s of shas as string[]) parts.push(await getPiece(REPOS[site], s));
+    return { buf: Buffer.concat(parts), name: String(f.get(`${field}Name`) || "") };
+  };
   try {
+  const main = await join("file");
+  if (!main) return NextResponse.json({ error: "Choose a file" }, { status: 400 });
+  const buf = main.buf;
+  if (buf.length > data.MAX_UPLOAD_MB * MB) return NextResponse.json({ error: `Files must be under ${data.MAX_UPLOAD_MB} MB here` }, { status: 413 });
+  const type = sniff(buf);
+  const cleanName = main.name.replace(/[^\w.\- ]/g, "").slice(0, 100);
+  const isImg = !!type && ["jpg", "png", "webp"].includes(type);
     if (kind === "resume") {
       if (type !== "pdf") return NextResponse.json({ error: "That isn't a PDF" }, { status: 415 });
+      if (buf.length > 15 * MB) return NextResponse.json({ error: "PDF must be under 15 MB" }, { status: 413 });
       await data.setResume(buf, cleanName || "resume.pdf");
       return NextResponse.json({ ok: true });
     }
     if (kind === "media") {
       if (!type || type === "pdf") return NextResponse.json({ error: "Upload a JPG, PNG, WebP, MP4 or WebM file" }, { status: 415 });
+      if (isImg && buf.length > 12 * MB) return NextResponse.json({ error: "Images must be under 12 MB" }, { status: 413 });
       const url = await data.addMedia(site, buf, type, cleanName || type);
       return NextResponse.json({ ok: true, url });
     }
@@ -135,12 +150,11 @@ async function githubUpload(kind: string, f: FormData, file: File) {
       if (!title) return NextResponse.json({ error: "Add a title" }, { status: 400 });
       if (type !== "mp4" && type !== "webm") return NextResponse.json({ error: "Upload an MP4 or WebM video" }, { status: 415 });
       let poster: { buf: Buffer; ext: string } | undefined;
-      const pf = f.get("poster");
-      if (pf instanceof File && pf.size > 0) {
-        const pb = Buffer.from(await pf.arrayBuffer());
-        const pt = sniff(pb);
-        if (!pt || !["jpg", "png", "webp"].includes(pt)) return NextResponse.json({ error: "Cover must be a JPG, PNG or WebP" }, { status: 415 });
-        poster = { buf: pb, ext: pt };
+      const pf = f.get("posterPieces") ? await join("poster") : null;
+      if (pf) {
+        const pt = sniff(pf.buf);
+        if (!pt || !["jpg", "png", "webp"].includes(pt) || pf.buf.length > 8 * MB) return NextResponse.json({ error: "Cover must be a JPG, PNG or WebP under 8 MB" }, { status: 415 });
+        poster = { buf: pf.buf, ext: pt };
       }
       await data.addVideo(site, { title, tag }, { buf, ext: type }, poster);
       return NextResponse.json({ ok: true });
