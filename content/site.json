@@ -124,9 +124,8 @@
         "id": "001",
         "client": "Dr. Darshana Reddy",
         "sector": "Healthcare · Internal Medicine",
-        "status": "Live",
+        "status": "Delivered",
         "img": "/work/drdarshanareddy.jpg",
-        "url": "https://dr-darshana.graphikardia.com",
         "brief": "A new Bangalore practice needed a clear, trustworthy presence and an easy way for patients to book.",
         "treatment": "Conversion-focused site with an appointment flow, service pages, schema markup and local search optimisation.",
         "notes": [
@@ -139,9 +138,8 @@
         "id": "002",
         "client": "Koshys Group of Institutions",
         "sector": "Education · Admissions",
-        "status": "Live",
+        "status": "Delivered",
         "img": "/work/kgi-admissions.jpg",
-        "url": "https://admissions.kgi.edu.in",
         "brief": "A modern, mobile-first admissions site where programs are easy to find and inquiries simple to submit.",
         "treatment": "Course listings, structured lead capture, campus information and an automated follow-up email flow.",
         "notes": [
@@ -154,9 +152,8 @@
         "id": "003",
         "client": "Koshys Global Academia",
         "sector": "Education · Programs",
-        "status": "Live",
+        "status": "Delivered",
         "img": "/work/kga.jpg",
-        "url": "https://admissions.koshysglobalacademia.com",
         "brief": "A distinct identity alongside KGI, while keeping the family brand consistent and inquiries reliable.",
         "treatment": "Program finder, scholarship sections and a CRM-integrated inquiry system.",
         "notes": [
@@ -274,7 +271,6 @@
         "slug": "dr-darshana-reddy",
         "client": "Dr. Darshana Reddy",
         "sector": "Healthcare · Internal Medicine · Bengaluru",
-        "url": "https://dr-darshana.graphikardia.com",
         "img": "/work/drdarshanareddy.jpg",
         "summary": "A new practice website with online booking, then a 90-day social plan that doubled account views.",
         "challenge": "A new Bangalore practice needed patients to find it, trust it and book, without a big budget or an existing audience. There was no website, and the Instagram account had little reach.",
@@ -314,7 +310,6 @@
         "slug": "koshys-admissions",
         "client": "Koshys Group of Institutions & Koshys Global Academia",
         "sector": "Education · Admissions · Bengaluru",
-        "url": "https://admissions.kgi.edu.in",
         "img": "/work/kgi-admissions.jpg",
         "summary": "Two mobile-first admissions sites where students find their program fast and every enquiry is followed up.",
         "challenge": "Prospective students compare colleges on their phones in minutes. Programs were hard to find, enquiries were easy to lose, and the newer Koshys Global Academia needed its own identity without breaking the family brand.",
@@ -325,13 +320,13 @@
           "Kept a shared brand system so both institutions feel related but distinct."
         ],
         "shipped": [
-          "admissions.kgi.edu.in",
-          "admissions.koshysglobalacademia.com",
+          "KGI admissions website",
+          "Koshys Global Academia admissions website",
           "Course and program finders",
           "CRM-connected enquiry forms with automated follow-up"
         ],
         "results": [],
-        "resultsNote": "Both admissions sites are live. Enquiry numbers belong to the institutions and are shared on request."
+        "resultsNote": "Enquiry numbers belong to the institutions and are shared on request."
       }
     ],
     "testimonials": [],

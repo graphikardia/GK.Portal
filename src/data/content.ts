@@ -82,7 +82,7 @@ export type CaseFile = {
   id: string;
   client: string;
   sector: string;
-  status: "Live" | "Concept";
+  status: "Live" | "Delivered" | "Concept";
   img: string;
   url?: string;
   brief: string;
@@ -95,9 +95,8 @@ export const cases: CaseFile[] = [
     id: "001",
     client: "Dr. Darshana Reddy",
     sector: "Healthcare · Internal Medicine",
-    status: "Live",
+    status: "Delivered",
     img: "/work/drdarshanareddy.jpg",
-    url: "https://dr-darshana.graphikardia.com",
     brief: "A new Bangalore practice needed a clear, trustworthy presence and an easy way for patients to book.",
     treatment: "Conversion-focused site with an appointment flow, service pages, schema markup and local search optimisation.",
     notes: ["Appointment booking", "Structured data", "Original service content"],
@@ -106,9 +105,8 @@ export const cases: CaseFile[] = [
     id: "002",
     client: "Koshys Group of Institutions",
     sector: "Education · Admissions",
-    status: "Live",
+    status: "Delivered",
     img: "/work/kgi-admissions.jpg",
-    url: "https://admissions.kgi.edu.in",
     brief: "A modern, mobile-first admissions site where programs are easy to find and inquiries simple to submit.",
     treatment: "Course listings, structured lead capture, campus information and an automated follow-up email flow.",
     notes: ["Course finder", "Lead capture", "Automated follow-up"],
@@ -117,9 +115,8 @@ export const cases: CaseFile[] = [
     id: "003",
     client: "Koshys Global Academia",
     sector: "Education · Programs",
-    status: "Live",
+    status: "Delivered",
     img: "/work/kga.jpg",
-    url: "https://admissions.koshysglobalacademia.com",
     brief: "A distinct identity alongside KGI, while keeping the family brand consistent and inquiries reliable.",
     treatment: "Program finder, scholarship sections and a CRM-integrated inquiry system.",
     notes: ["Program finder", "CRM inquiries", "Shared brand system"],

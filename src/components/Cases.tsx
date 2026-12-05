@@ -53,7 +53,7 @@ export default function Cases() {
             Charts from the <em>ward.</em>
           </h2>
           <p className="cases-note">
-            Three live builds and two concept studies, labelled honestly. Scroll to turn the page.
+            Three client builds and two concept studies, labelled honestly. Scroll to turn the page.
           </p>
           <p className="cases-count mono" aria-hidden>
             <b>01</b> / {String(cases.length).padStart(2, "0")}
@@ -63,15 +63,15 @@ export default function Cases() {
           {cases.map((c) => (
             <article className="file" key={c.id}>
               <div className="file-tab mono">
-                CASE {c.id} <span className={c.status === "Live" ? "tag live" : "tag"}>{c.status}</span>
+                CASE {c.id} <span className={c.status !== "Concept" ? "tag live" : "tag"}>{c.status}</span>
               </div>
               <div className="file-body">
                 <a
                   className="file-shot"
-                  href={c.url ?? "#contact"}
+                  href={c.url ?? (studyFor(c.client) ? `/work/${studyFor(c.client)!.slug}` : "#contact")}
                   target={c.url ? "_blank" : undefined}
                   rel="noopener noreferrer"
-                  data-cursor={c.url ? "VISIT" : "CONCEPT"}
+                  data-cursor={c.url ? "VISIT" : studyFor(c.client) ? "READ" : c.status === "Concept" ? "CONCEPT" : "CONTACT"}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={c.img} alt={`${c.client} website`} loading="lazy" />

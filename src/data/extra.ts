@@ -6,7 +6,7 @@ export type CaseStudy = {
   slug: string;
   client: string;
   sector: string;
-  url: string;
+  url?: string;
   img: string;
   summary: string;
   challenge: string;
@@ -21,7 +21,6 @@ export const caseStudies: CaseStudy[] = [
     slug: "dr-darshana-reddy",
     client: "Dr. Darshana Reddy",
     sector: "Healthcare · Internal Medicine · Bengaluru",
-    url: "https://dr-darshana.graphikardia.com",
     img: "/work/drdarshanareddy.jpg",
     summary: "A new practice website with online booking, then a 90-day social plan that doubled account views.",
     challenge:
@@ -45,7 +44,6 @@ export const caseStudies: CaseStudy[] = [
     slug: "koshys-admissions",
     client: "Koshys Group of Institutions & Koshys Global Academia",
     sector: "Education · Admissions · Bengaluru",
-    url: "https://admissions.kgi.edu.in",
     img: "/work/kgi-admissions.jpg",
     summary: "Two mobile-first admissions sites where students find their program fast and every enquiry is followed up.",
     challenge:
@@ -56,9 +54,9 @@ export const caseStudies: CaseStudy[] = [
       "Structured lead capture on both sites, connected to a CRM, with an automated follow-up email so no enquiry waits.",
       "Kept a shared brand system so both institutions feel related but distinct.",
     ],
-    shipped: ["admissions.kgi.edu.in", "admissions.koshysglobalacademia.com", "Course and program finders", "CRM-connected enquiry forms with automated follow-up"],
+    shipped: ["KGI admissions website", "Koshys Global Academia admissions website", "Course and program finders", "CRM-connected enquiry forms with automated follow-up"],
     results: [],
-    resultsNote: "Both admissions sites are live. Enquiry numbers belong to the institutions and are shared on request.",
+    resultsNote: "Enquiry numbers belong to the institutions and are shared on request.",
   },
 ];
 
