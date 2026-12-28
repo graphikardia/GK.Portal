@@ -1,6 +1,6 @@
 import type { GraphikardiaContent, Vital } from "@/data/content";
 
-export const SITE_URL = process.env.SITE_URL || "https://graphikardia.com";
+export const SITE_URL = process.env.SITE_URL || "https://www.graphikardia.com";
 export const slugify = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 export const serviceUrl = (v: Vital) => `${SITE_URL}/services/${slugify(v.title)}`;
 
