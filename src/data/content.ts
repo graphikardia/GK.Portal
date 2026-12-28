@@ -25,7 +25,7 @@ export const vitals: Vital[] = [
     title: "Website Development",
     reading: "STRUCTURE",
     lede: "Fast, accessible websites in Next.js and React, engineered around Core Web Vitals so a great design is also fast, searchable and easy to run.",
-    includes: ["Custom design and build, no locked templates", "Mobile-first layouts", "On-page SEO foundations", "Analytics and conversion tracking", "Hosting, deployment, a month of support"],
+    includes: ["Custom design and build, no locked templates", "Mobile-first layouts", "On-page SEO foundations", "Analytics and conversion tracking", "Hosting, deployment, 3 months of support"],
     wave: "sinus",
   },
   {

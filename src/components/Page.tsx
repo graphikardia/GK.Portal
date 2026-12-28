@@ -9,7 +9,7 @@ export function PageShell({ crumbs = [], children, lang, home = false }: { crumb
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <header className="nav"><div className="wrap"><div className="nav-in">
+      <header className="nav" lang="en-IN"><div className="wrap"><div className="nav-in">
         <a className="brand" href="/"><i aria-hidden />graphikardia</a>
         <nav className="nav-links" aria-label="Main">{links}</nav>
         <a className="btn" href="/contact">Get a free check</a>
@@ -19,10 +19,10 @@ export function PageShell({ crumbs = [], children, lang, home = false }: { crumb
         {crumbs.length > 1 && <nav className="crumbs" aria-label="Breadcrumb"><a href={crumbs[0][1]}>{crumbs[0][0]}</a> / <span>{crumbs[1][0]}</span></nav>}
         {children}
       </main>
-      <footer><div className="wrap">
+      <footer lang="en-IN"><div className="wrap">
         <span>© 2026 Graphikardia, Bangalore</span>
         <a href="mailto:hello@graphikardia.com">hello@graphikardia.com</a><a href="https://www.instagram.com/graphikardia">Instagram</a>
-        <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/kn" hrefLang="kn">ಕನ್ನಡ</a><a href="/hi" hrefLang="hi">हिन्दी</a>
+        <a href="/clinics">For clinics</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/kn" hrefLang="kn">ಕನ್ನಡ</a><a href="/hi" hrefLang="hi">हिन्दी</a>
       </div></footer>
     </>
   );

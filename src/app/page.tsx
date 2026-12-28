@@ -35,7 +35,7 @@ export default function Home() {
         <p className="lede">Here is one evening with everything we run switched on.</p>
         <ol>{NIGHT.map(([t, h, d]) => <li key={t}><time>{t}</time><h3>{h}</h3><p>{d}</p></li>)}</ol>
         <p className="eg">An example evening, to show how the parts work together.</p>
-        <a className="btn" href="/packages">See the clinic package</a>
+        <a className="btn" href="/clinics">See how it works for clinics</a>
       </div></section>
       <section className="sec wrap"><h2>What we run for you</h2><ServiceTiles reels={reels} /></section>
       <section className="sec wrap who-g">
@@ -44,6 +44,9 @@ export default function Home() {
         <div><h2>You work with the founder</h2><p>{c.founder.paragraphs[0]}</p><a className="btn line" href="/about">About Graphikardia</a></div>
       </section>
       <section className="sec film"><div className="wrap"><div className="vhead"><h2>Videos we made</h2><a className="btn line" href="/videos">See all videos</a></div><Videos reels={reels.slice(0, 5)} /></div></section>
+      <section className="sec wrap"><h2>Common questions</h2>
+        <div className="faq-list">{c.faq.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+      </section>
       <div className="wrap"><CallToAction /></div>
     </PageShell>
   );

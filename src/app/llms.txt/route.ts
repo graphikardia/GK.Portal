@@ -16,6 +16,10 @@ Graphikardia ("Brands with a pulse") is a web design and digital marketing studi
 ## Services
 ${c.vitals.map((v) => `- [${v.title}](${serviceUrl(v)}): ${v.lede}`).join("\n")}
 
+## For clinics
+- [Websites and AI assistants for clinics](${SITE_URL}/clinics)
+- [Packages and starting prices](${SITE_URL}/packages)
+
 ## Selected work
 ${c.cases.map((k) => `- ${k.client} (${k.sector}, ${k.status}): ${k.treatment}${k.url ? ` ${k.url}` : ""}`).join("\n")}
 

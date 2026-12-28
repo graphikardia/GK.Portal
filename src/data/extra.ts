@@ -124,7 +124,7 @@ export const privacy: LegalDoc = {
         "Contact form: your name, email address, organisation (optional), the topic you choose, your message and the page you sent it from. We use it only to reply to you.",
         "Spam and abuse protection: to limit repeated messages we keep a one-way scrambled code made from your IP address, not the address itself. It can't be turned back into your IP address.",
         "Server logs: like every website, the server may briefly log technical data such as IP address, browser and pages requested, to keep the site secure and working.",
-        "Visit statistics: if we measure visits, we use a privacy-friendly tool we host ourselves. It sets no cookies, stores no IP addresses and doesn't follow you to other websites.",
+        "Visit statistics: we use Cloudflare Web Analytics to count visits and see which pages people read. It sets no cookies and doesn't follow you to other websites.",
       ],
     },
     { h: "Cookies", p: ["The public pages set no advertising or tracking cookies. Your browser remembers two small preferences on your own device: that you've already seen the intro animation, and whether you chose the light or dark theme. Neither is ever sent to us. The private admin area uses one essential sign-in cookie for the site owner only."] },

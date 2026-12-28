@@ -5,12 +5,12 @@ const stats = process.env.UMAMI_SRC ? new URL(process.env.UMAMI_SRC).origin : ""
 
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' ${stats}`.trim(),
+  `script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com ${stats}`.trim(),
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://www.instagram.com https://raw.githubusercontent.com",
   "media-src 'self' blob: https://raw.githubusercontent.com",
   "font-src 'self'",
-  `connect-src 'self' ${stats}`.trim(),
+  `connect-src 'self' https://cloudflareinsights.com ${stats}`.trim(),
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -35,6 +35,9 @@ const config: NextConfig = {
   async redirects() {
     return [
       { source: "/work/tashvi-house-of-sarees", destination: "/work", permanent: false },
+      { source: "/case-studies", destination: "/work", permanent: true },
+      { source: "/refund", destination: "/terms", permanent: true },
+      { source: "/pricing", destination: "/packages", permanent: true },
       { source: "/cookies", destination: "/privacy", permanent: true },
       { source: "/services/seo", destination: "/services/search-engine-optimization", permanent: true },
     ];

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Schibsted_Grotesk } from "next/font/google";
+import { headers } from "next/headers";
 import { defaults } from "@/data/content";
 import { getContent } from "@/lib/store";
 import { SITE_URL } from "@/lib/seo";
@@ -29,9 +30,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = { themeColor: "#ff4a2e" };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const lang = (await headers()).get("x-lang") ?? "en-IN";
   return (
-    <html lang="en-IN" className={sans.variable}>
+    <html lang={lang} className={sans.variable}>
       <body>
         {children}
         <Analytics />
