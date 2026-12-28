@@ -166,10 +166,10 @@
         "id": "004",
         "client": "Vruksho Health Care",
         "sector": "Healthcare · Multi-specialty",
-        "status": "Concept",
+        "status": "Live",
         "img": "/work/vruksho.jpg",
-        "brief": "Concept: how a clinic can feel advanced and trustworthy at once, with booking as the primary action.",
-        "treatment": "Specialty divisions, doctor profiles with timings, reviews as proof and WhatsApp booking throughout.",
+        "brief": "A multi-specialty clinic site where patients find the right doctor, with booking as the primary action.",
+        "treatment": "Doctor profiles with timings, online booking and four languages.",
         "notes": [
           "Doctor profiles",
           "Booking paths",
@@ -333,6 +333,29 @@
         ],
         "resultsNote": "Instagram figures from the account's own insights over the 90-day plan.",
         "url": "https://drdarshanareddy.com/"
+      },
+      {
+        "slug": "vruksho-health-care",
+        "client": "Vruksho Health Care",
+        "sector": "Multi-specialty clinic, Bengaluru",
+        "img": "/work/vruksho-d.webp",
+        "url": "https://vruksho.health/en/",
+        "summary": "A clinic website in four languages, where patients find the right doctor, check timings and book.",
+        "challenge": "A clinic with orthopaedics, maternity care and general medicine under one roof has to point each patient to the right doctor quickly, in the language they read.",
+        "approach": [
+          "Gave every doctor a profile with their speciality and consulting hours.",
+          "Put booking one tap away on every page.",
+          "Published the site in English, Kannada, Hindi and Telugu.",
+          "Set out the clinic's patient rights charter in plain words."
+        ],
+        "shipped": [
+          "Clinic website",
+          "Doctor profiles with timings",
+          "Appointment booking page",
+          "English, Kannada, Hindi and Telugu versions"
+        ],
+        "results": [],
+        "resultsNote": ""
       },
       {
         "slug": "tashvi-house-of-sarees",

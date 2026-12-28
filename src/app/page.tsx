@@ -1,18 +1,12 @@
 import { CallToAction, Ld, PageShell } from "@/components/Page";
 import { Projects } from "@/components/Projects";
+import { ServiceTiles } from "@/components/ServiceTiles";
 import { RunPanel } from "@/components/RunPanel";
 import { Videos } from "@/components/Videos";
 import { orgGraph } from "@/lib/seo";
 import { loadSite } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
-
-const SERVICES = [
-  ["Websites", "Fast, mobile-first sites with a booking or enquiry form on every page.", "/services/website-development"],
-  ["AI agents", "Chatbots trained on your content that answer questions, qualify leads and book appointments.", "/services/ai-integration"],
-  ["Search and ads", "Local SEO, Google Business Profile, and Google and Meta campaigns.", "/services/search-engine-optimization"],
-  ["Reels and social", "Scripts, editing, captions and publishing, with monthly reporting.", "/services/social-media-and-reels"],
-];
 
 export default function Home() {
   const { content: c, reels } = loadSite();
@@ -27,15 +21,25 @@ export default function Home() {
         </div>
         <RunPanel />
       </div></section>
-      <section className="sec wrap"><div className="vhead"><h2>Sites we built</h2><a className="btn line" href="/work">See all work</a></div><Projects list={c.caseStudies.slice(0, 2)} /></section>
-      <section className="sec result"><div className="wrap">
-        <p className="big">Dr. Darshana Reddy’s account views went from <em>12k to 24k</em> in 90 days.</p>
-        <p>From the account’s own Instagram insights, during a 90-day plan of reels and posts. <a href="/work/dr-darshana-reddy">Read the case study</a></p>
+      <section className="sec wrap"><div className="vhead"><h2>Sites we built</h2><a className="btn line" href="/work">See all work</a></div><Projects list={c.caseStudies.slice(0, 5)} /></section>
+      <section className="sec result"><div className="wrap res-g">
+        <div>
+          <p className="big">Dr. Darshana Reddy’s account views doubled in 90 days.</p>
+          <p>From the account’s own Instagram insights, during a 90-day plan of reels and posts. Profile visits also doubled.</p>
+          <a className="btn" href="/work/dr-darshana-reddy">Read the case study</a>
+        </div>
+        <div className="bars" role="img" aria-label="Account views: 12 thousand before, 24 thousand after 90 days">
+          <div><i style={{ height: "50%" }}><b>12k</b></i><span>Before</span></div>
+          <div><i style={{ height: "100%" }}><b>24k</b></i><span>After 90 days</span></div>
+        </div>
       </div></section>
-      <section className="sec wrap"><h2>What we run for you</h2>
-        <div className="rows">{SERVICES.map(([t, d, h]) => <a key={h} href={h}><h3>{t}</h3><p>{d}</p></a>)}</div>
+      <section className="sec wrap"><h2>What we run for you</h2><ServiceTiles reels={reels} /></section>
+      <section className="sec wrap who-g">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/founder.jpg" alt={`${c.founder.name}, founder of Graphikardia`} loading="lazy" />
+        <div><h2>You work with the founder</h2><p>{c.founder.paragraphs[0]}</p><a className="btn line" href="/about">About Graphikardia</a></div>
       </section>
-      <section className="sec wash"><div className="wrap"><div className="vhead"><h2>Videos we made</h2><a className="btn line" href="/videos">See all videos</a></div><Videos reels={reels.slice(0, 5)} /></div></section>
+      <section className="sec film"><div className="wrap"><div className="vhead"><h2>Videos we made</h2><a className="btn line" href="/videos">See all videos</a></div><Videos reels={reels.slice(0, 5)} /></div></section>
       <div className="wrap"><CallToAction /></div>
     </PageShell>
   );

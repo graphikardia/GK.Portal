@@ -125,10 +125,10 @@ export const cases: CaseFile[] = [
     id: "004",
     client: "Vruksho Health Care",
     sector: "Healthcare · Multi-specialty",
-    status: "Concept",
+    status: "Live",
     img: "/work/vruksho.jpg",
-    brief: "Concept: how a clinic can feel advanced and trustworthy at once, with booking as the primary action.",
-    treatment: "Specialty divisions, doctor profiles with timings, reviews as proof and WhatsApp booking throughout.",
+    brief: "A multi-specialty clinic site where patients find the right doctor, with booking as the primary action.",
+    treatment: "Doctor profiles with timings, online booking and four languages.",
     notes: ["Doctor profiles", "Booking paths", "Reviews"],
   },
   {
