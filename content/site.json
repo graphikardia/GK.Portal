@@ -15,8 +15,8 @@
       "founderSite": "https://gokula.graphikardia.com"
     },
     "hero": {
-      "kicker": "(Web · Search · Growth · AI) — a studio in Bangalore, est. 2023",
-      "lede": "We design websites people trust, get them found on search, and run the campaigns and reels that keep the enquiries coming. For clinics, colleges and founders who are better than their online presence makes them look."
+      "kicker": "",
+      "lede": "Graphikardia builds websites and AI agents for clinics, colleges and local businesses in Bangalore."
     },
     "manifesto": "Most brands don't die loudly. They flatline: a website nobody finds, posts nobody stops for, ads that quietly leak budget. We bring the signal back with design people trust, search that finds them, campaigns that convert and stories that make a thumb stop.",
     "vitals": [
@@ -216,7 +216,7 @@
     "founder": {
       "name": "Geetha Gokula P",
       "title": "Founder & Managing Director",
-      "photo": "/founder.jpg",
+      "photo": "/founder-crop.jpg",
       "paragraphs": [
         "Graphikardia is led by Geetha Gokula P, Founder & Managing Director, who also leads social media for Koshys Group of Institutions and was previously Senior Graphic Designer & Video Editor at Altius Multi-speciality Hospital.",
         "That mix of creative direction and hands-on marketing is why the studio speaks fluent healthcare and education, and why every engagement is measured against enquiries, not likes."
@@ -254,8 +254,8 @@
       }
     ],
     "contact": {
-      "title": "Let's take your pulse.",
-      "lede": "Tell us where the brand is today and where it should be in a year. We reply within one working day with an honest first reading, free.",
+      "title": "Get a free check of your website",
+      "lede": "Tell us about your business and what you need. We reply within one working day with an honest first reading, free.",
       "topics": [
         "Website",
         "Branding",
@@ -268,10 +268,33 @@
     },
     "caseStudies": [
       {
+        "slug": "dr-raksha-madhu",
+        "client": "Dr. Raksha Madhu",
+        "sector": "Gynaecology and fertility, Bengaluru",
+        "img": "/work/raksha-site.jpg",
+        "url": "https://graphikardia.github.io/dr-raksha-madhu/",
+        "summary": "A six-page site for a gynaecologist and fertility specialist, with booking requests that go straight to a sheet and calendar.",
+        "challenge": "Patients needed one clear place to learn about treatments and ask for an appointment, without the clinic retyping each request.",
+        "approach": [
+          "Wrote separate pages for treatments, pelvic floor care, fertility and surgery.",
+          "Designed around real photographs of the doctor, in colours that suit the speciality.",
+          "Connected the booking form to a Google Sheet and Google Calendar.",
+          "Added structured data, questions and answers, and a sitemap for search engines."
+        ],
+        "shipped": [
+          "Six-page website",
+          "Appointment form",
+          "Google Sheet and Calendar connection",
+          "Search setup"
+        ],
+        "results": [],
+        "resultsNote": ""
+      },
+      {
         "slug": "dr-darshana-reddy",
         "client": "Dr. Darshana Reddy",
         "sector": "Healthcare · Internal Medicine · Bengaluru",
-        "img": "/work/drdarshanareddy.jpg",
+        "img": "/work/reddy-site.jpg",
         "summary": "A new practice website with online booking, then a 90-day social plan that doubled account views.",
         "challenge": "A new Bangalore practice needed patients to find it, trust it and book, without a big budget or an existing audience. There was no website, and the Instagram account had little reach.",
         "approach": [
@@ -304,7 +327,29 @@
             "label": "Profile visits"
           }
         ],
-        "resultsNote": "Instagram figures from the account's own insights over the 90-day plan."
+        "resultsNote": "Instagram figures from the account's own insights over the 90-day plan.",
+        "url": "https://drdarshanareddy.com/"
+      },
+      {
+        "slug": "tashvi-house-of-sarees",
+        "client": "Tashvi House of Sarees",
+        "sector": "Saree studio, Bengaluru",
+        "img": "/work/tashvi-site.jpg",
+        "url": "https://graphikardia.github.io/tashvi-sarees/",
+        "summary": "An online rack for a saree studio that sold only through Instagram, with orders finished on WhatsApp.",
+        "challenge": "The studio had an Instagram page and took orders on WhatsApp, but had no website where buyers could browse by silk.",
+        "approach": [
+          "Built the site around the studio's own photographs.",
+          "Let buyers browse by silk and keep the sarees they like.",
+          "Sent every enquiry to WhatsApp, where the studio already works."
+        ],
+        "shipped": [
+          "Online saree rack",
+          "WhatsApp ordering",
+          "Mobile-first design"
+        ],
+        "results": [],
+        "resultsNote": ""
       },
       {
         "slug": "koshys-admissions",
@@ -682,8 +727,32 @@
   },
   "videos": [
     {
+      "id": 8,
+      "title": "Migraine",
+      "tag": "Doctor explainer",
+      "src": "/reels/reel-20.mp4",
+      "poster": "/reels/reel-20.jpg",
+      "visible": 1
+    },
+    {
+      "id": 6,
+      "title": "Dr. Google",
+      "tag": "Doctor explainer",
+      "src": "/reels/reel-09.mp4",
+      "poster": "/reels/reel-09.jpg",
+      "visible": 1
+    },
+    {
+      "id": 5,
+      "title": "Brain tumour",
+      "tag": "Neurosurgery",
+      "src": "/reels/reel-16.mp4",
+      "poster": "/reels/reel-16.jpg",
+      "visible": 1
+    },
+    {
       "id": 1,
-      "title": "Allergies",
+      "title": "Knee pain",
       "tag": "Doctor explainer",
       "src": "/reels/reel-02.mp4",
       "poster": "/reels/reel-02.jpg",
@@ -703,7 +772,7 @@
       "tag": "B-roll hook",
       "src": "/reels/reel-12.mp4",
       "poster": "/reels/reel-12.jpg",
-      "visible": 1
+      "visible": 0
     },
     {
       "id": 4,
@@ -711,23 +780,7 @@
       "tag": "Lifestyle medicine",
       "src": "/reels/reel-08.mp4",
       "poster": "/reels/reel-08.jpg",
-      "visible": 1
-    },
-    {
-      "id": 5,
-      "title": "Brain tumour",
-      "tag": "Neurosurgery",
-      "src": "/reels/reel-16.mp4",
-      "poster": "/reels/reel-16.jpg",
-      "visible": 1
-    },
-    {
-      "id": 6,
-      "title": "Dr. Google",
-      "tag": "Doctor explainer",
-      "src": "/reels/reel-09.mp4",
-      "poster": "/reels/reel-09.jpg",
-      "visible": 1
+      "visible": 0
     },
     {
       "id": 7,
@@ -735,15 +788,7 @@
       "tag": "B-roll hook",
       "src": "/reels/reel-15.mp4",
       "poster": "/reels/reel-15.jpg",
-      "visible": 1
-    },
-    {
-      "id": 8,
-      "title": "Migraine",
-      "tag": "Doctor explainer",
-      "src": "/reels/reel-20.mp4",
-      "poster": "/reels/reel-20.jpg",
-      "visible": 1
+      "visible": 0
     },
     {
       "id": 9,
@@ -751,7 +796,7 @@
       "tag": "B-roll hook",
       "src": "/reels/reel-05.mp4",
       "poster": "/reels/reel-05.jpg",
-      "visible": 1
+      "visible": 0
     },
     {
       "id": 10,
@@ -759,7 +804,7 @@
       "tag": "Neurosurgery",
       "src": "/reels/reel-17.mp4",
       "poster": "/reels/reel-17.jpg",
-      "visible": 1
+      "visible": 0
     },
     {
       "id": 11,
@@ -767,7 +812,7 @@
       "tag": "Brand film",
       "src": "/reels/reel-11.mp4",
       "poster": "/reels/reel-11.jpg",
-      "visible": 1
+      "visible": 0
     },
     {
       "id": 12,
@@ -775,7 +820,7 @@
       "tag": "Doctor explainer",
       "src": "/reels/reel-10.mp4",
       "poster": "/reels/reel-10.jpg",
-      "visible": 1
+      "visible": 0
     },
     {
       "id": 13,
@@ -783,7 +828,7 @@
       "tag": "Hospital",
       "src": "/reels/reel-18.mp4",
       "poster": "/reels/reel-18.jpg",
-      "visible": 1
+      "visible": 0
     },
     {
       "id": 14,
@@ -791,7 +836,7 @@
       "tag": "Doctor explainer",
       "src": "/reels/reel-07.mp4",
       "poster": "/reels/reel-07.jpg",
-      "visible": 1
+      "visible": 0
     },
     {
       "id": 15,
@@ -799,7 +844,7 @@
       "tag": "Lifestyle",
       "src": "/reels/reel-13.mp4",
       "poster": "/reels/reel-13.jpg",
-      "visible": 1
+      "visible": 0
     }
   ],
   "files": {}

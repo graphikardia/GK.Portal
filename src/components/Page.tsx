@@ -1,34 +1,36 @@
 import { SITE_URL } from "@/lib/seo";
-import { ThemeToggle } from "./ThemeToggle";
 
-/** Shared frame for the inner pages: services, case studies, notes, legal, language pages. */
-export function PageShell({ crumbs, children, lang }: { crumbs: [string, string][]; children: React.ReactNode; lang?: string }) {
+const LINKS = [["Work", "/work"], ["Services", "/services"], ["Videos", "/videos"], ["Notes", "/notes"], ["About", "/about"]];
+
+/** Shared frame for every public page. */
+export function PageShell({ crumbs = [], children, lang, home = false }: { crumbs?: [string, string][]; children: React.ReactNode; lang?: string; home?: boolean }) {
+  const here = crumbs[0]?.[1];
+  const links = LINKS.map(([l, h]) => <a key={h} href={h} aria-current={here === h ? "page" : undefined}>{l}</a>);
   return (
-    <main className="svc" lang={lang}>
-      <header className="svc-nav">
-        <a href="/" className="nav-mark"><span className="nav-heart" aria-hidden />graphikardia</a>
-        <nav className="mono" aria-label="Breadcrumb">
-          <a href="/">Home</a>
-          {crumbs.map(([label, href], i) => (
-            <span key={href}> / {i === crumbs.length - 1 ? <span>{label}</span> : <a href={href}>{label}</a>}</span>
-          ))}
-        </nav>
-        <div className="nav-right"><ThemeToggle /><a href="/#contact" className="nav-cta">Book a check-up</a></div>
-      </header>
-      {children}
-      <footer className="svc-foot mono">
-        <span>© Graphikardia · Bengaluru</span>
-        <a href="/#vitals">Services</a>
-        <a href="/work/dr-darshana-reddy">Case studies</a>
-        <a href="/notes">Notes</a>
-        <a href="/privacy">Privacy</a>
-        <a href="/terms">Terms</a>
-        <a href="/kn" hrefLang="kn">ಕನ್ನಡ</a>
-        <a href="/hi" hrefLang="hi">हिन्दी</a>
-      </footer>
-    </main>
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <header className="nav"><div className="wrap"><div className="nav-in">
+        <a className="brand" href="/"><i aria-hidden />graphikardia</a>
+        <nav className="nav-links" aria-label="Main">{links}</nav>
+        <a className="btn" href="/contact">Get a free check</a>
+        <details className="menu"><summary>Menu</summary><nav aria-label="Main menu">{links}</nav></details>
+      </div></div></header>
+      <main id="main" lang={lang} className={home ? "" : "inner wrap"}>
+        {crumbs.length > 1 && <nav className="crumbs" aria-label="Breadcrumb"><a href={crumbs[0][1]}>{crumbs[0][0]}</a> / <span>{crumbs[1][0]}</span></nav>}
+        {children}
+      </main>
+      <footer><div className="wrap">
+        <span>© 2026 Graphikardia, Bangalore</span>
+        <a href="mailto:hello@graphikardia.com">hello@graphikardia.com</a><a href="https://www.instagram.com/graphikardia">Instagram</a>
+        <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/kn" hrefLang="kn">ಕನ್ನಡ</a><a href="/hi" hrefLang="hi">हिन्दी</a>
+      </div></footer>
+    </>
   );
 }
+
+export const CallToAction = ({ title = "Get a free check of your website" }: { title?: string }) => (
+  <section className="cta"><h2>{title}</h2><p>We look at your website, your Google visibility and your social media, and reply within one working day.</p><a className="btn" href="/contact">Get a free check</a></section>
+);
 
 export function breadcrumbLd(crumbs: [string, string][]) {
   return {

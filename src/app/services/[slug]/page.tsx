@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { defaults } from "@/data/content";
 import { getContent } from "@/lib/store";
 import { SITE_URL, serviceUrl, slugify } from "@/lib/seo";
+import { CallToAction, PageShell } from "@/components/Page";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +26,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
-  const { c, v, i } = find((await params).slug);
+  const { slug } = await params;
+  const { c, v } = find(slug);
   if (!v) notFound();
   const others = c.vitals.filter((x) => x !== v);
   const ld = {
@@ -45,42 +47,32 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Graphikardia", item: SITE_URL },
-          { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/#vitals` },
+          { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/services` },
           { "@type": "ListItem", position: 3, name: v.title, item: serviceUrl(v) },
         ],
       },
     ],
   };
   return (
-    <main className="svc">
+    <PageShell crumbs={[["Services", "/services"], [v.title, `/services/${slug}`]]}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
-      <header className="svc-nav">
-        <a href="/" className="nav-mark"><span className="nav-heart" aria-hidden />graphikardia</a>
-        <nav className="mono" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#vitals">Services</a> / <span>{v.title}</span></nav>
-        <a href="/#contact" className="nav-cta">Book a check-up</a>
-      </header>
-      <p className="eyebrow mono"><span>CH {v.n}</span> {v.reading}</p>
-      <h1 className="svc-title">{v.title} <em>in Bangalore</em></h1>
+      <h1 className="svc-title">{v.title} in Bangalore</h1>
       <p className="svc-lede">{v.lede}</p>
       <section className="svc-grid">
         <div>
-          <h2 className="mono">What&apos;s included</h2>
+          <h2>What&apos;s included</h2>
           <ul className="monitor-list svc-list">{v.includes.map((x) => <li key={x}>{x}</li>)}</ul>
         </div>
         <div>
-          <h2 className="mono">How we work</h2>
+          <h2>How we work</h2>
           <ol className="svc-steps">{c.protocol.map((p) => <li key={p.k}><strong>{p.k}.</strong> {p.v}</li>)}</ol>
         </div>
       </section>
-      <section className="svc-cta">
-        <p>Want a free first reading of your {v.title.toLowerCase()}?</p>
-        <a className="ct-mail" href="/#contact">Start with a check-up →</a>
-      </section>
+      <CallToAction />
       <nav className="svc-more" aria-label="Other services">
-        <h2 className="mono">Other services</h2>
-        <ul>{others.map((o) => <li key={o.n}><a href={`/services/${slugify(o.title)}`}>{o.title} ↗</a></li>)}</ul>
+        <h2>Other services</h2>
+        <ul>{others.map((o) => <li key={o.n}><a href={`/services/${slugify(o.title)}`}>{o.title}</a></li>)}</ul>
       </nav>
-      <p className="svc-foot mono">© Graphikardia · Bengaluru · <a href={`mailto:${c.studio.email}`}>{c.studio.email}</a> · Service {i + 1} of {c.vitals.length}</p>
-    </main>
+    </PageShell>
   );
 }

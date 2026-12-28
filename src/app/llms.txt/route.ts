@@ -37,7 +37,7 @@ ${c.faq.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}
 
 ## Contact
 - Email: ${c.studio.email}
-- Contact form: ${SITE_URL}/#contact
+- Contact form: ${SITE_URL}/contact
 - Instagram: ${c.studio.instagram}
 - Founder: ${c.studio.founderSite}
 

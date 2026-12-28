@@ -1,15 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Geist, Geist_Mono } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import { defaults } from "@/data/content";
 import { getContent } from "@/lib/store";
 import { SITE_URL } from "@/lib/seo";
 import { Analytics } from "@/components/Analytics";
-import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
-const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--f-serif" });
-const sans = Geist({ subsets: ["latin"], variable: "--f-sans" });
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--f-mono" });
+const sans = Schibsted_Grotesk({ subsets: ["latin"], variable: "--f-sans" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = getContent("graphikardia", defaults);
@@ -30,14 +27,11 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#0d0b0a" };
+export const viewport: Viewport = { themeColor: "#ff4a2e" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" suppressHydrationWarning className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
+    <html lang="en-IN" className={sans.variable}>
       <body>
         {children}
         <Analytics />

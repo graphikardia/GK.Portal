@@ -25,7 +25,7 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
         breadcrumbLd(crumbs),
       ] }} />
       <article className="note">
-        <p className="eyebrow mono"><span>Note</span> <time dateTime={n.date}>{new Date(n.date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}</time> · Graphikardia</p>
+        <p className="byline"><time dateTime={n.date}>{new Date(n.date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}</time> · Graphikardia</p>
         <h1 className="note-title">{n.title}</h1>
         <p className="svc-lede note-lede">{n.summary}</p>
         {n.body.map((b) => (
@@ -37,7 +37,7 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
       </article>
       <section className="svc-cta">
         <p>Want us to look at yours?</p>
-        <a className="ct-mail" href="/#contact">Get a free check-up →</a>
+        <a className="btn" href="/contact">Get a free check</a>
       </section>
     </PageShell>
   );

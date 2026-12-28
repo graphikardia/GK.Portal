@@ -15,7 +15,7 @@ export default function Page() {
   return (
     <PageShell crumbs={[[d.title, "/terms"]]}>
       <article className="note legal">
-        <p className="eyebrow mono"><span>Legal</span> Last updated {d.updated}</p>
+        <p className="byline">Last updated {d.updated}</p>
         <h1 className="note-title">{d.title}</h1>
         <p className="svc-lede note-lede">{d.intro}</p>
         {d.sections.map((s, i) => (

@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/hi`, changeFrequency: "monthly", priority: 0.6, alternates: langs },
     ...c.vitals.map((v) => ({ url: serviceUrl(v), changeFrequency: "monthly" as const, priority: 0.8 })),
     ...c.caseStudies.map((s) => ({ url: `${SITE_URL}/work/${s.slug}`, changeFrequency: "monthly" as const, priority: 0.8 })),
+    ...["work", "services", "videos", "about", "contact"].map((p) => ({ url: `${SITE_URL}/${p}`, changeFrequency: "monthly" as const, priority: 0.8 })),
     { url: `${SITE_URL}/notes`, changeFrequency: "weekly", priority: 0.7 },
     ...c.notes.map((n) => ({ url: `${SITE_URL}/notes/${n.slug}`, lastModified: n.date, changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${SITE_URL}/privacy`, changeFrequency: "yearly", priority: 0.2 },
