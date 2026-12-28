@@ -1,6 +1,6 @@
 import type { GraphikardiaContent } from "@/data/content";
 
-/** `deck` stacks the projects on top of each other while scrolling. */
+/** `deck` shows each project as a full-width row. */
 export function Projects({ list, deck }: { list: GraphikardiaContent["caseStudies"]; deck?: boolean }) {
   return (
     <div className={deck ? "projects deck" : "projects"}>

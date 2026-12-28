@@ -1,5 +1,4 @@
 import { SITE_URL } from "@/lib/seo";
-import { SmoothScroll } from "@/components/SmoothScroll";
 
 const LINKS = [["Work", "/work"], ["Services", "/services"], ["Videos", "/videos"], ["Notes", "/notes"], ["About", "/about"]];
 
@@ -9,7 +8,6 @@ export function PageShell({ crumbs = [], children, lang, home = false }: { crumb
   const links = LINKS.map(([l, h]) => <a key={h} href={h} aria-current={here === h ? "page" : undefined}>{l}</a>);
   return (
     <>
-      <SmoothScroll />
       <a className="skip" href="#main">Skip to content</a>
       <header className="nav"><div className="wrap"><div className="nav-in">
         <a className="brand" href="/"><i aria-hidden />graphikardia</a>
