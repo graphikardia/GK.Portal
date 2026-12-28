@@ -358,27 +358,6 @@
         "resultsNote": ""
       },
       {
-        "slug": "tashvi-house-of-sarees",
-        "client": "Tashvi House of Sarees",
-        "sector": "Saree studio, Bengaluru",
-        "img": "/work/tashvi-site.jpg",
-        "url": "https://graphikardia.github.io/tashvi-sarees/",
-        "summary": "An online rack for a saree studio that sold only through Instagram, with orders finished on WhatsApp.",
-        "challenge": "The studio had an Instagram page and took orders on WhatsApp, but had no website where buyers could browse by silk.",
-        "approach": [
-          "Built the site around the studio's own photographs.",
-          "Let buyers browse by silk and keep the sarees they like.",
-          "Sent every enquiry to WhatsApp, where the studio already works."
-        ],
-        "shipped": [
-          "Online saree rack",
-          "WhatsApp ordering",
-          "Mobile-first design"
-        ],
-        "results": [],
-        "resultsNote": ""
-      },
-      {
         "slug": "koshys-admissions",
         "client": "Koshys Group of Institutions & Koshys Global Academia",
         "sector": "Education · Admissions · Bengaluru",
@@ -674,6 +653,10 @@
           {
             "t": "ಸೋಶಿಯಲ್ ಮೀಡಿಯಾ ಮತ್ತು ರೀಲ್ಸ್",
             "d": "ಜನರು ಕೊನೆಯವರೆಗೂ ನೋಡುವ ವೀಡಿಯೊಗಳು."
+          },
+          {
+            "t": "ಡಿಜಿಟಲ್ ಕಾರ್ಯತಂತ್ರ",
+            "d": "ಹಣ ಖರ್ಚು ಮಾಡುವ ಮೊದಲು ಸ್ಪಷ್ಟ ಯೋಜನೆ: ಗುರಿಗಳು, ಆದ್ಯತೆಗಳು ಮತ್ತು 90 ದಿನಗಳ ಕಾರ್ಯಯೋಜನೆ."
           }
         ],
         "faqTitle": "ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳು",
@@ -728,6 +711,10 @@
           {
             "t": "सोशल मीडिया और रील्स",
             "d": "ऐसे वीडियो जिन्हें लोग आख़िर तक देखें।"
+          },
+          {
+            "t": "डिजिटल रणनीति",
+            "d": "खर्च से पहले साफ़ योजना: लक्ष्य, प्राथमिकताएँ और 90 दिन का रोडमैप।"
           }
         ],
         "faqTitle": "अक्सर पूछे जाने वाले सवाल",

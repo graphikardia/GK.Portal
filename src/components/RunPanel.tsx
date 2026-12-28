@@ -3,9 +3,8 @@ import { useState } from "react";
 
 // Each run mirrors a flow we really built. The visitor's message is an example.
 const RUNS = [
-  { tab: "Clinic", img: "/work/raksha-d.webp", ask: "I’d like to see the doctor on Thursday afternoon.", who: "Example booking, on the flow we built for Dr. Raksha Madhu", steps: [["Reads the booking request", "Name, reason and preferred time"], ["Adds it to the clinic’s sheet", "No retyping at reception"], ["Puts the visit in the calendar", "The clinic sees it straight away"]], done: "Request ready for the clinic" },
+  { tab: "Clinic", img: "/work/vruksho-d.webp", ask: "I’d like to see an orthopaedic doctor about my knee.", who: "Example booking, on the flow we built for Vruksho Health Care", steps: [["Picks the doctor and the reason", "From the clinic’s own list"], ["Gets a token number", "As soon as the request is sent"], ["Hears back on WhatsApp", "The clinic confirms the slot"]], done: "Request is with the clinic" },
   { tab: "College", img: "/work/kgi-admissions.jpg", ask: "Which management courses can I join after 12th?", who: "Example enquiry, on the flow we built for Koshys Group of Institutions", steps: [["Finds the matching courses", "From the college’s own course list"], ["Saves the enquiry to the CRM", "With the course they asked about"], ["Sends a follow-up email", "So no student waits for a reply"]], done: "Enquiry saved and answered" },
-  { tab: "Shop", img: "/work/tashvi-d.webp", ask: "Do you have a Kanchi silk for a wedding?", who: "Example order, on the flow we built for Tashvi House of Sarees", steps: [["Shows sarees by silk", "Photos from the shop’s own rack"], ["Keeps the ones they like", "A shortlist to ask about"], ["Opens WhatsApp with the shop", "The order is finished in chat"]], done: "Buyer is talking to the shop" },
 ];
 
 export function RunPanel() {

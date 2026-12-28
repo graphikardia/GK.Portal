@@ -34,6 +34,7 @@ const config: NextConfig = {
   // Old URLs Google still crawls.
   async redirects() {
     return [
+      { source: "/work/tashvi-house-of-sarees", destination: "/work", permanent: false },
       { source: "/cookies", destination: "/privacy", permanent: true },
       { source: "/services/seo", destination: "/services/search-engine-optimization", permanent: true },
     ];

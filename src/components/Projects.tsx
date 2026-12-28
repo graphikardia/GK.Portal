@@ -4,7 +4,6 @@ import type { GraphikardiaContent } from "@/data/content";
 const LOOK: Record<string, { bg: string; dark?: boolean; desk?: string }> = {
   "dr-raksha-madhu": { bg: "#f6d9df", desk: "/work/raksha-d.webp" },
   "dr-darshana-reddy": { bg: "#17233f", dark: true, },
-  "tashvi-house-of-sarees": { bg: "#e9c86f", desk: "/work/tashvi-d.webp" },
   "vruksho-health-care": { bg: "#f9a8a4", desk: "/work/vruksho-d.webp" },
   "koshys-admissions": { bg: "#a90f2b", dark: true },
 };
