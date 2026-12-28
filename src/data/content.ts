@@ -220,7 +220,11 @@ export const faq = [
   },
   {
     q: "Where is Graphikardia based?",
-    a: "Graphikardia is based in Bangalore (Bengaluru), Karnataka, India, and works with clients remotely across India.",
+    a: "Graphikardia is based in Bangalore (Bengaluru), Karnataka, India, and works with clients across India. It has no walk-in office: every meeting is by appointment.",
+  },
+  {
+    q: "How can I meet Graphikardia?",
+    a: "By appointment. Most meetings happen online by video call. In Bangalore, the studio can also meet you at your clinic, college or office, or at a café or restaurant that suits you. Ask for a time through the contact form or email hello@graphikardia.com.",
   },
   {
     q: "Who founded Graphikardia?",
