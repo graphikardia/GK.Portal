@@ -731,6 +731,22 @@
   },
   "videos": [
     {
+      "id": 22,
+      "title": "ACL tear",
+      "tag": "Orthopaedics",
+      "src": "/reels/reel-22.mp4",
+      "poster": "/reels/reel-22.jpg",
+      "visible": 1
+    },
+    {
+      "id": 21,
+      "title": "Prolapse, caught early",
+      "tag": "Gynaecology",
+      "src": "/reels/reel-21.mp4",
+      "poster": "/reels/reel-21.jpg",
+      "visible": 1
+    },
+    {
       "id": 6,
       "title": "Dr. Google",
       "tag": "Doctor explainer",
