@@ -731,14 +731,6 @@
   },
   "videos": [
     {
-      "id": 8,
-      "title": "Migraine",
-      "tag": "Doctor explainer",
-      "src": "/reels/reel-20.mp4",
-      "poster": "/reels/reel-20.jpg",
-      "visible": 1
-    },
-    {
       "id": 6,
       "title": "Dr. Google",
       "tag": "Doctor explainer",
