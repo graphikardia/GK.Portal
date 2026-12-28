@@ -14,7 +14,7 @@ export default function Work() {
       <Ld data={{ "@context": "https://schema.org", ...breadcrumbLd(crumbs) }} />
       <h1>Sites we built</h1>
       <p className="lede">Real client work for doctors, colleges and a saree studio in Bangalore.</p>
-      <Projects list={c.caseStudies} />
+      <Projects deck list={c.caseStudies} />
       <CallToAction />
     </PageShell>
   );

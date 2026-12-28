@@ -53,7 +53,7 @@ h1{font-size:clamp(46px,6.3vw,96px);line-height:.98}
  @keyframes pop{from{transform:scale(0)}}
  @keyframes draw{from{stroke-dashoffset:16}to{stroke-dashoffset:0}}
 }
-.shot{border-radius:16px;overflow:hidden;background:var(--wash);aspect-ratio:2/1}.shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s var(--ease)}
+.shot{border-radius:16px;overflow:clip;background:var(--wash);aspect-ratio:2/1}.shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s var(--ease)}
 /* result */
 .result{background:var(--ink);color:#fff}
 .result p.big{font-size:clamp(32px,4.7vw,72px);font-weight:600;letter-spacing:-.03em;line-height:1.08;max-width:19ch;text-wrap:balance}
@@ -71,7 +71,7 @@ h1{font-size:clamp(46px,6.3vw,96px);line-height:.98}
 .vhead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
 .vgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:48px}
 .v{border:0;padding:0;background:none;text-align:left;cursor:pointer}
-.v .f{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000}
+.v .f{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:clip;background:#000}
 .v video{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}.v:hover video{transform:scale(1.03)}
 .v .pp{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .v .pp svg{width:18px;height:18px;fill:var(--ink)}
@@ -127,3 +127,71 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}footer
 .faq-list{margin-top:32px}.faq-list details{border-top:1px solid var(--line)}.faq-list summary{cursor:pointer;padding:20px 0;font-size:clamp(19px,1.6vw,24px);font-weight:600}.faq-list p{max-width:68ch;padding-bottom:24px}
 .cf{background:var(--wash);border-radius:16px;padding:clamp(20px,2.4vw,34px);display:grid;gap:18px;align-self:start}.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cf label{display:grid;gap:7px;font-weight:600;font-size:16px}.cf input,.cf select,.cf textarea{width:100%;min-height:50px;border:1.5px solid #8b807b;border-radius:10px;padding:11px 14px;background:#fff;font-size:17px}.cf .cf-hp{position:absolute;left:-9999px}.cf button{min-height:52px;border-radius:99px;border:0;background:var(--ink);color:#fff;font-weight:600;padding:0 26px;cursor:pointer}.cf button:hover{background:#3a2f2b}.cf-note{font-size:15px;color:var(--soft);margin-bottom:16px}.cf-done-title{font-size:32px;font-weight:600}
 @media (max-width:900px){.projects,.svc-grid,.rows a,.cf-row{grid-template-columns:minmax(0,1fr)}.menu{display:block}.nav-links{display:none}.nav-in{gap:14px}}
+
+.nav .btn{white-space:nowrap}@media (max-width:480px){.nav .btn{display:none}}
+html.lenis{scroll-behavior:auto}
+main{overflow-x:clip}
+.glide{display:none}
+@media (min-width:901px){
+ .deck{grid-template-columns:1fr;gap:28px}
+ .deck .project{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(28px,4vw,64px);align-items:center;background:var(--wash);border-radius:20px;padding:clamp(20px,2.4vw,36px)}
+ .deck .project h3{font-size:clamp(30px,3.2vw,48px);margin-top:0}
+}
+/* scroll animations: driven by scroll position alone. Browsers without support, and people who ask for less motion, get the still page.
+   overflow:hidden parents would capture view(), so .shot and .v .f use overflow:clip. */
+@supports (animation-timeline:view()){@media screen and (prefers-reduced-motion:no-preference){
+ @keyframes s-bar{from{scale:0 1}}
+ @keyframes s-hero{to{scale:.94;border-radius:0 0 48px 48px}}
+ @keyframes s-drift{to{translate:0 -70px}}
+ @keyframes s-wipe{from{clip-path:inset(0 0 100% 0);translate:0 50px}to{clip-path:inset(-.25em)}}
+ @keyframes s-left{from{opacity:0;translate:-90px 0;rotate:-2deg}}
+ @keyframes s-right{from{opacity:0;translate:90px 0;rotate:2deg}}
+ @keyframes s-zoom{from{scale:1.22}to{scale:1}}
+ @keyframes s-sweep{from{background-position:100% 0}to{background-position:0 0}}
+ @keyframes s-red{from{color:#6d625d}}
+ @keyframes s-flip{from{opacity:0;transform:perspective(900px) rotateX(-55deg)}}
+ @keyframes s-glide{from{translate:12vw 0}to{translate:-62vw 0}}
+ @keyframes s-rise{from{opacity:0;translate:0 var(--from,80px)}}
+ @keyframes s-side{0%,100%{scale:.86;opacity:.5}35%,65%{scale:1;opacity:1}}
+ @keyframes s-grow{from{scale:.8;clip-path:inset(12% 14% round 60px)}to{clip-path:inset(0 round 20px)}}
+ @keyframes s-blur{from{opacity:0;filter:blur(10px);translate:0 24px}}
+ @keyframes s-across{to{translate:calc(100vw - 100%) 0}}
+ @keyframes s-line{from{scale:0 1}}
+ @keyframes s-pop{from{opacity:0;scale:.5}}
+ @keyframes s-photo{from{clip-path:inset(0 round 16px)}to{clip-path:inset(12% 8% round 40px)}}
+
+ body::before{content:"";position:fixed;z-index:25;inset:0 0 auto;height:4px;background:var(--ink);transform-origin:0 0;animation:s-bar linear both;animation-timeline:scroll(root)}
+ .hero{animation:s-hero linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+ .hero .run{animation:s-drift linear both;animation-timeline:view();animation-range:exit -20% exit 100%}
+ main h2{animation:s-wipe linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+ .projects:not(.deck) .project{animation:s-left linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+ .projects:not(.deck) .project:nth-child(even){animation-name:s-right}
+ .shot img,.cs-hero{animation:s-zoom linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+ .sweep{background:linear-gradient(90deg,#fff 50%,#6d625d 50%) 100% 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:s-sweep linear both;animation-timeline:--result;animation-range:entry 70% cover 55%}
+ .result{view-timeline:--result}
+ .result em{animation:s-red linear both;animation-timeline:--result;animation-range:cover 40% cover 48%}
+ .rows a{transform-origin:50% 0;animation:s-flip linear both;animation-timeline:view();animation-range:entry 0% cover 20%}
+ .glide{display:block;white-space:nowrap;font-size:clamp(80px,15vw,230px);font-weight:600;letter-spacing:-.05em;line-height:1.1;color:var(--red);padding-bottom:.35em;animation:s-glide linear both;animation-timeline:view()}
+ .cta{animation:s-grow linear both;animation-timeline:view();animation-range:entry 0% entry 95%}
+ .fd img{animation:s-photo linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+ .how li,.faq-list details,.notes-list li,.svc-grid>*,.lang-services li,.note h2~p{animation:s-blur linear both;animation-timeline:view();animation-range:entry 0% cover 16%}
+ .cs-results>*{animation:s-pop linear both;animation-timeline:view();animation-range:entry 0% cover 16%}
+ @media (max-width:900px){.v{animation:s-side linear both;animation-timeline:view(inline)}}
+ @media (min-width:901px){
+  .v{animation:s-rise linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+  .v:nth-child(2){--from:150px}.v:nth-child(3){--from:220px}.v:nth-child(4){--from:290px}.v:nth-child(5){--from:360px}
+ }
+ @media (min-width:901px) and (min-height:620px){
+  .result{height:230vh;padding-block:0}.result .wrap{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+  .sweep{animation-range:contain 0% contain 75%}.result em{animation-range:contain 45% contain 55%}
+  .across{height:340vh;padding-block:0;view-timeline:--across}
+  .across-in{position:sticky;top:0;height:100vh;max-width:none;padding:84px 0 0;display:flex;flex-direction:column;justify-content:center;gap:36px}
+  .across h2{padding-inline:var(--pad)}
+  .across .rows{display:flex;gap:24px;width:max-content;margin:0;padding-inline:var(--pad);animation:s-across linear both;animation-timeline:--across;animation-range:contain 4% contain 96%}
+  .across .rows a,.across .rows a:hover{width:min(60vw,820px);height:min(52vh,480px);display:flex;flex-direction:column;justify-content:space-between;border:0;border-radius:20px;background:var(--wash);padding:clamp(28px,3vw,48px);animation:none}
+  .across .rows a:nth-child(odd){background:var(--ink);color:#fff}.across .rows a:nth-child(odd) p{color:#d8cfcb}
+  .across .rows h3{font-size:clamp(48px,6vw,92px)}.across .rows p{font-size:20px}
+  .across-in::after{content:"";height:4px;background:var(--red);transform-origin:0 0;animation:s-line linear both;animation-timeline:--across;animation-range:contain}
+  .deck .project{position:sticky;top:104px;box-shadow:0 -18px 44px -16px rgba(22,17,15,.28)}
+ }
+}}

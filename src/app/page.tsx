@@ -29,12 +29,13 @@ export default function Home() {
       </div></section>
       <section className="sec wrap"><div className="vhead"><h2>Sites we built</h2><a className="btn line" href="/work">See all work</a></div><Projects list={c.caseStudies.slice(0, 2)} /></section>
       <section className="sec result"><div className="wrap">
-        <p className="big">Dr. Darshana Reddy’s account views went from <em>12k to 24k</em> in 90 days.</p>
+        <p className="big"><span className="sweep">Dr. Darshana Reddy’s account views went from <em>12k to 24k</em> in 90 days.</span></p>
         <p>From the account’s own Instagram insights, during a 90-day plan of reels and posts. <a href="/work/dr-darshana-reddy">Read the case study</a></p>
       </div></section>
-      <section className="sec wrap"><h2>What we run for you</h2>
+      <section className="sec across"><div className="wrap across-in"><h2>What we run for you</h2>
         <div className="rows">{SERVICES.map(([t, d, h]) => <a key={h} href={h}><h3>{t}</h3><p>{d}</p></a>)}</div>
-      </section>
+      </div></section>
+      <p className="glide" aria-hidden>Websites, agents, search, reels</p>
       <section className="sec wash"><div className="wrap"><div className="vhead"><h2>Videos we made</h2><a className="btn line" href="/videos">See all videos</a></div><Videos reels={reels.slice(0, 5)} /></div></section>
       <div className="wrap"><CallToAction /></div>
     </PageShell>
