@@ -31,6 +31,13 @@ const security = [
 
 const config: NextConfig = {
   poweredByHeader: false,
+  // Old URLs Google still crawls.
+  async redirects() {
+    return [
+      { source: "/cookies", destination: "/privacy", permanent: true },
+      { source: "/services/seo", destination: "/services/search-engine-optimization", permanent: true },
+    ];
+  },
   async headers() {
     if (process.env.NODE_ENV !== "production") return [];
     return [
