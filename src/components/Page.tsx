@@ -1,6 +1,6 @@
 import { SITE_URL } from "@/lib/seo";
 
-const LINKS = [["Work", "/work"], ["Services", "/services"], ["Videos", "/videos"], ["Notes", "/notes"], ["About", "/about"]];
+const LINKS = [["Work", "/work"], ["Services", "/services"], ["Packages", "/packages"], ["Videos", "/videos"], ["Notes", "/notes"], ["About", "/about"]];
 
 /** Shared frame for every public page. */
 export function PageShell({ crumbs = [], children, lang, home = false }: { crumbs?: [string, string][]; children: React.ReactNode; lang?: string; home?: boolean }) {

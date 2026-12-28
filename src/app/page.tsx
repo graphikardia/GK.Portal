@@ -35,6 +35,7 @@ export default function Home() {
         <p className="lede">Here is one evening with everything we run switched on.</p>
         <ol>{NIGHT.map(([t, h, d]) => <li key={t}><time>{t}</time><h3>{h}</h3><p>{d}</p></li>)}</ol>
         <p className="eg">An example evening, to show how the parts work together.</p>
+        <a className="btn" href="/packages">See the clinic package</a>
       </div></section>
       <section className="sec wrap"><h2>What we run for you</h2><ServiceTiles reels={reels} /></section>
       <section className="sec wrap who-g">
