@@ -33,7 +33,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     shipped: ["Practice website with appointment booking", "Service pages and structured data", "90-day content plan", "Reels and post templates"],
     results: [
-      { value: "12k → 24k", label: "Account views in 90 days" },
+      { value: "0 → 50k", label: "Clicks in 90 days" },
       { value: "+40%", label: "Unique reach" },
       { value: "4,000+", label: "Views per video, benchmark" },
       { value: "+100%", label: "Profile visits" },

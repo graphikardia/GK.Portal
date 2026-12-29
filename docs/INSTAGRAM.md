@@ -57,7 +57,7 @@ Put the most-asked question as the first frame of `FAQ`. It answers the visitor 
 |---|---|---|
 | 1 | Best case-study reel (problem → fix → result, real numbers only) | Showreel cut (30–45 s) |
 | 2 | "What we do" carousel (7 services, one per slide) | "Who is GK" intro reel, face to camera |
-| 3 | Process carousel (Check-up → Diagnosis → Treatment → Follow-up) | Best client result (e.g. Dr. Darshana 12k → 24k views in 90 days) |
+| 3 | Process carousel (Check-up → Diagnosis → Treatment → Follow-up) | Best client result (e.g. Dr. Darshana 0 → 50k clicks in 90 days) |
 
 ---
 

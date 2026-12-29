@@ -47,7 +47,7 @@ Shows in the GK site's logline frame (admin → *Text & info* → GK → *Hero* 
 
 1. **Hook (0–5 s):** "Most brands don't need more content. They need a story people finish watching."
 2. **Who (5–20 s):** name, Bengaluru, creative lead, founder of Graphikardia, the five languages.
-3. **Proof (20–50 s):** quick cuts of real work: Altius (+23% patient inflow), Dr. Darshana (12k → 24k views in 90 days), Koshys.
+3. **Proof (20–50 s):** quick cuts of real work: Altius (+23% patient inflow), Dr. Darshana (0 → 50k clicks in 90 days), Koshys.
 4. **How you work (50–70 s):** strategy decides the plot, craft earns attention, numbers say whether the cut worked.
 5. **Ask (70–90 s):** "If your brand deserves a better story, write to hello@graphikardia.com."
 
