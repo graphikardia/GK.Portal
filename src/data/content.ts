@@ -25,7 +25,7 @@ export const vitals: Vital[] = [
     title: "Website Development",
     reading: "STRUCTURE",
     lede: "Fast, accessible websites in Next.js and React, engineered around Core Web Vitals so a great design is also fast, searchable and easy to run.",
-    includes: ["Custom design and build, no locked templates", "Mobile-first layouts", "On-page SEO foundations", "Analytics and conversion tracking", "Hosting, deployment, 3 months of support"],
+    includes: ["Custom design and build, no locked templates", "Mobile-first layouts", "On-page SEO foundations", "Analytics and conversion tracking", "Launch and 3 months of support"],
     wave: "sinus",
   },
   {
@@ -212,7 +212,7 @@ export const faq = [
   },
   {
     q: "Does Graphikardia do healthcare marketing?",
-    a: "Yes. Healthcare is the studio's main specialty: doctor websites with appointment booking, local SEO for clinics, patient-education reels and ad campaigns that follow medical advertising norms.",
+    a: "Yes. Healthcare is the studio's main specialty: doctor websites with appointment booking, local SEO for clinics, and health-education reels. We keep to factual clinic information, in line with the National Medical Commission's October 2026 guidelines on advertising.",
   },
   {
     q: "How do I start a project with Graphikardia?",

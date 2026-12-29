@@ -22,7 +22,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Dr. Darshana Reddy",
     sector: "Healthcare · Internal Medicine · Bengaluru",
     img: "/work/drdarshanareddy.jpg",
-    summary: "A new practice website with online booking, then a 90-day social plan that doubled account views.",
+    summary: "A practice website where patients can read about each service in plain language and book online, with a 90-day health-education plan on Instagram.",
     challenge:
       "A new Bangalore practice needed patients to find it, trust it and book, without a big budget or an existing audience. There was no website, and the Instagram account had little reach.",
     approach: [
@@ -60,9 +60,28 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-export type Note = { slug: string; title: string; date: string; summary: string; body: { h: string; p: string }[] };
+export type Note = { slug: string; title: string; date: string; summary: string; source?: { label: string; url: string }; body: { h: string; p: string }[] };
 
 export const notes: Note[] = [
+  {
+    slug: "can-doctors-advertise-in-india",
+    title: "Can doctors advertise in India? The 2026 NMC rules",
+    date: "2026-12-29",
+    summary: "Doctors in India may not promote themselves or solicit patients, but clinics can publish facts such as services, timings and fees. New NMC guidelines apply from 6 October 2026.",
+    source: {"label": "NMC public notice R-13014/01/2024-Ethics, 6 October 2026 (PDF)", "url": "https://medicaldialogues.in/pdf_upload/2026/10/07/nmc-guidelines-on-ethical-advertising-and-public-communication-478642.pdf"},
+    body: [
+      { h: "What changed in October 2026", p: "The National Medical Commission (NMC) published guidelines on ethical advertising and public communication on 6 October 2026, and they took effect at once. They cover websites, social media, search ads, WhatsApp, influencers and AI content. They are read together with the 2002 professional conduct regulations. This note is a plain summary, not legal advice." },
+      { h: "What a doctor may not do", p: "A doctor may not solicit patients, promote their own services, or engage a third party to market their medical services (8.1 ii). Success rates, before and after photos and patient success stories are not allowed as promotion (8.1 iii and v). Words such as best, No.1, leading and top are not allowed unless the claim can be independently verified (8.1 ix)." },
+      { h: "What a clinic or hospital can publish", p: "Factual information that can be checked: name, location, contact details, departments, facilities, services, accreditation and charges (8.3). A hospital website that lists its doctors with their qualifications, specialities, registration details and availability is treated differently from a promotional advertisement (9.1). State clinic laws also apply, and they come first if the two conflict (4.3)." },
+      { h: "What a doctor can announce", p: "Starting a practice, changing address or type of practice, being away, returning to practice, and consultation fees (8.2 and 9.3). Keep these announcements factual. The guidelines do not fully settle how far a single doctor's own website can go, so stay with facts and ask your State Medical Council if you are unsure." },
+      { h: "Reels and social media", p: "Doctors may take part in health education if it does not promote their practice or solicit patients (5.1). Every post should show the doctor's name, qualifications, registration status and registration number (3.2, Explanation III). Never share anything that could identify a patient (7.4)." },
+      { h: "Reviews and testimonials", p: "A doctor may not ask for or share patient testimonials or reviews for professional promotion on social media. Fake, paid or misleading reviews are not allowed anywhere (3.2, Explanation V). A patient's consent does not make a prohibited testimonial acceptable (6.2)." },
+      { h: "AI content", p: "AI-generated campaigns for commercial promotion are prohibited. AI-generated promotional content that does follow the rules must be labelled as AI (7.2). AI may not be used to create a patient's image, voice or testimonial, or a false endorsement." },
+      { h: "Working with a marketing agency", p: "The doctor remains responsible for content they authorise, even when an agency publishes it (4.4). Payment may not be linked to individual patients, so avoid any agency that charges per patient or per lead (8.1 vii and viii)." },
+      { h: "What happens if a doctor breaks the rules", p: "The State Medical Council can act after a notice and a chance to explain. The steps range from a warning and ethics training, to a penalty, to suspension, and to removal from the medical register for 1 to 3 years after repeated violations (section 10)." },
+      { h: "What to check on your website today", p: "Remove words such as best and leading, testimonials, success rates and before and after photos. Add the doctor's qualifications and registration number. Keep services, timings and fees factual and up to date. Label any AI images or videos. Dentists and AYUSH doctors have their own councils, so check their rules too." },
+    ],
+  },
   {
     slug: "clinic-website-cost-in-india",
     title: "What does a clinic website cost in India?",
@@ -103,7 +122,7 @@ export const notes: Note[] = [
       { h: "Choose the right categories", p: "Pick the most specific primary category (for example Pediatrician rather than Doctor), then add secondary categories for the other services you genuinely offer." },
       { h: "Get the basics exactly right", p: "Address, phone, website and hours must match your website exactly. Add holiday hours before every festival so patients don't arrive to a closed door." },
       { h: "Add real photos", p: "The entrance from the street, the reception, a consultation room and the doctor. Real photos help patients find you and feel comfortable before they arrive." },
-      { h: "Ask for reviews the right way", p: "After a good visit, send a short message with your review link. Never offer anything in return and never write reviews yourself. Reply to every review politely, without sharing medical details." },
+      { h: "Be careful with reviews", p: "Do not ask patients for reviews to promote yourself, and do not share them on social media. The National Medical Commission's October 2026 guidelines restrict this. Never buy, write or reward reviews. If patients leave them on their own, reply politely, without sharing medical details." },
       { h: "Post and answer questions", p: "Post updates about camps, new services or timings, and answer the questions patients ask on your profile. An active profile tells Google and patients the clinic is open and cared for." },
     ],
   },

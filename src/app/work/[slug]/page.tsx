@@ -31,11 +31,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         // eslint-disable-next-line @next/next/no-img-element
         <img className="cs-hero" src={c.img} alt={`${c.client} website`} />
       )}
-      {c.results.length > 0 && (
-        <section className="cs-results" aria-label="Results">
-          {c.results.map((r) => <div key={r.label}><strong>{r.value}</strong><span>{r.label}</span></div>)}
-        </section>
-      )}
       <section className="svc-grid cs-body">
         <div>
           <h2>The challenge</h2>
@@ -50,6 +45,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           {c.url && <p><a className="cs-live" href={c.url} target="_blank" rel="noopener noreferrer">Visit the live site</a></p>}
         </div>
       </section>
+      {c.results.length > 0 && (
+        <section className="cs-results" aria-label="Results">
+          {c.results.map((r) => <div key={r.label}><strong>{r.value}</strong><span>{r.label}</span></div>)}
+        </section>
+      )}
       <CallToAction />
       {all.length > 1 && (
         <nav className="svc-more" aria-label="More case studies">

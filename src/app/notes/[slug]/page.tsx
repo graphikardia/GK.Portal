@@ -34,6 +34,7 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
             <p>{b.p}</p>
           </section>
         ))}
+        {n.source && <p className="p-mid">Source: <a href={n.source.url} target="_blank" rel="noopener noreferrer">{n.source.label}</a></p>}
         <p className="p-mid">See our <a href="/packages">packages and starting prices</a> and our <a href="/clinics">websites for clinics</a>.</p>
       </article>
       <section className="svc-cta">
