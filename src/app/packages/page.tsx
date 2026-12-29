@@ -22,6 +22,7 @@ const PRICES = [
 const FAQ = [
   ["What is billed separately?", "Domain, hosting, content writing, ad budgets, stock photos and AI or WhatsApp usage fees are paid separately, at cost."],
   ["What happens after the 3 months of support?", "Your website stays live as long as you renew the domain and hosting. If you want us to keep looking after it, ask us for a quote."],
+  ["Who owns the website?", "Once you have paid in full, the designs, code and content we create for you are yours to use, unless the proposal says otherwise."],
   ["How do I pay?", "One-time projects are paid 50% in advance and 50% on delivery."],
 ];
 
