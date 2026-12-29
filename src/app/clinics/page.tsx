@@ -43,7 +43,7 @@ export default function Clinics() {
       </section>
       <section className="sec"><h2>Questions clinics ask</h2>
         <div className="faq-list">{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
-        <p className="p-mid">Read next: <a href="/notes/what-a-clinic-website-needs">What a clinic website needs</a> and <a href="/notes/google-business-profile-for-doctors">Google Business Profile for doctors</a>.</p>
+        <p className="p-mid">Read next: <a href="/notes/clinic-website-cost-in-india">What a clinic website costs</a>, <a href="/notes/what-a-clinic-website-needs">What a clinic website needs</a> and <a href="/notes/google-business-profile-for-doctors">Google Business Profile for doctors</a>.</p>
       </section>
       <CallToAction />
     </PageShell>

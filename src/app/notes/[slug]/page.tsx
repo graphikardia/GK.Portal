@@ -34,6 +34,7 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
             <p>{b.p}</p>
           </section>
         ))}
+        <p className="p-mid">See our <a href="/packages">packages and starting prices</a> and our <a href="/clinics">websites for clinics</a>.</p>
       </article>
       <section className="svc-cta">
         <p>Want us to look at yours?</p>
