@@ -29,9 +29,9 @@ export function PageShell({ crumbs = [], children, lang, home = false }: { crumb
   );
 }
 
-export const CallToAction = ({ title = "Get a free check of your website" }: { title?: string }) => (
+export const CallToAction = ({ title = "Get a free check of your website", imgs = ["/work/raksha-m.webp", "/work/vruksho-m.webp"] }: { title?: string; imgs?: string[] }) => (
   <section className="cta"><div><h2>{title}</h2><p>We look at your website, your Google visibility and your social media, and reply within one working day.</p><a className="btn" href="/contact">Get a free check</a></div>
-    <div className="phones" aria-hidden>{["raksha", "vruksho"].map((n) => <img key={n} src={`/work/${n}-m.webp`} alt="" loading="lazy" />)}</div></section>
+    <div className="phones" aria-hidden>{imgs.map((src) => <img key={src} src={src} alt="" loading="lazy" />)}</div></section>
 );
 
 export function breadcrumbLd(crumbs: [string, string][]) {

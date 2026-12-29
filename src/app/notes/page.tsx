@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { defaults } from "@/data/content";
 import { getContent } from "@/lib/store";
 import { SITE_URL } from "@/lib/seo";
-import { Ld, PageShell, breadcrumbLd } from "@/components/Page";
+import { CallToAction, Ld, PageShell, breadcrumbLd } from "@/components/Page";
+import { NoteCards } from "@/components/NoteCards";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -17,18 +18,10 @@ export default function NotesIndex() {
   return (
     <PageShell crumbs={crumbs}>
       <Ld data={{ "@context": "https://schema.org", "@graph": [{ "@type": "Blog", name: "Graphikardia Notes", url: `${SITE_URL}/notes`, publisher: { "@id": `${SITE_URL}/#org` }, blogPost: notes.map((n) => ({ "@type": "BlogPosting", headline: n.title, url: `${SITE_URL}/notes/${n.slug}`, datePublished: n.date })) }, breadcrumbLd(crumbs)] }} />
-      <h1 className="svc-title">Notes for clinics and colleges</h1>
-      <ul className="notes-list">
-        {notes.map((n) => (
-          <li key={n.slug}>
-            <a href={`/notes/${n.slug}`}>
-              <time dateTime={n.date}>{new Date(n.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</time>
-              <h2>{n.title}</h2>
-              <p>{n.summary}</p>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <h1>Notes for clinics and colleges</h1>
+      <p className="lede">Straight answers on websites, prices, Google and the rules for doctors.</p>
+      <NoteCards notes={notes} />
+      <CallToAction />
     </PageShell>
   );
 }
