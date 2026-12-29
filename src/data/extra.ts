@@ -86,7 +86,7 @@ export const notes: Note[] = [
     slug: "clinic-website-cost-in-india",
     title: "What does a clinic website cost in India?",
     date: "2026-12-29",
-    summary: "At Graphikardia, a 5-page clinic website starts from ₹35,000, a 10-page one from ₹55,000, and one with a blog and advanced SEO setup from ₹75,000. Here is what changes the price and what you pay for separately.",
+    summary: "Our clinic websites start from ₹35,000 for 5 pages and ₹55,000 for 10 pages. See what changes the price and what you pay for separately.",
     body: [
       { h: "What other companies charge", p: "Prices vary a lot. When we looked in December 2026, Indian web companies advertised clinic websites from about ₹10,000 to ₹2,50,000. The two ends are rarely the same product, so compare what is included before you compare the price." },
       { h: "What our starting prices include", p: "From ₹35,000 you get a 5-page website in 10 to 15 days. From ₹55,000 you get a 10-page website you can edit yourself, and from ₹75,000 a 10-page website with a blog and advanced SEO setup. Both of these take 25 to 40 days. Every website comes with 3 months of support. A simpler WordPress website starts from ₹20,000." },
@@ -155,7 +155,7 @@ export const privacy: LegalDoc = {
     {
       h: "What we collect",
       p: [
-        "Contact form: your name, email address, organisation (optional), the topic you choose, your message and the page you sent it from. We use it only to reply to you.",
+        "Contact form: your name, email address, website or clinic name (optional), the topic you choose, your message (optional) and the page you sent it from. We use it only to reply to you.",
         "Spam and abuse protection: to limit repeated messages we keep a one-way scrambled code made from your IP address, not the address itself. It can't be turned back into your IP address.",
         "Server logs: like every website, the server may briefly log technical data such as IP address, browser and pages requested, to keep the site secure and working.",
         "Visit statistics: we use Cloudflare Web Analytics to count visits and see which pages people read. It sets no cookies and doesn't follow you to other websites.",

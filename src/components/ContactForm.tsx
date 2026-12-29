@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 
 /** Contact form shared by both sites. Messages go to /api/contact and appear in the admin inbox. */
-export default function ContactForm({ topics, cta = "Send message", orgLabel = "Organisation" }: { topics: string[]; cta?: string; orgLabel?: string }) {
+export default function ContactForm({ topics, cta = "Send message", orgLabel = "Your website or clinic name" }: { topics: string[]; cta?: string; orgLabel?: string }) {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
   const started = useRef(Date.now());
@@ -52,7 +52,7 @@ export default function ContactForm({ topics, cta = "Send message", orgLabel = "
       <div className="cf-row">
         <label>
           <span className="mono">{orgLabel} (optional)</span>
-          <input name="org" maxLength={160} autoComplete="organization" />
+          <input name="org" maxLength={160} />
         </label>
         <label>
           <span className="mono">What is it about?</span>
@@ -64,8 +64,8 @@ export default function ContactForm({ topics, cta = "Send message", orgLabel = "
         </label>
       </div>
       <label>
-        <span className="mono">Message</span>
-        <textarea name="message" required minLength={10} maxLength={5000} rows={5} />
+        <span className="mono">Message (optional)</span>
+        <textarea name="message" maxLength={5000} rows={5} />
       </label>
       {/* honeypot: hidden from people, irresistible to bots */}
       <label className="cf-hp" aria-hidden>

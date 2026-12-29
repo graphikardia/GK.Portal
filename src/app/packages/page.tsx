@@ -19,6 +19,12 @@ const PRICES = [
   ["Email marketing", "₹5,000 a month", "₹15,000 a month"],
 ];
 
+const FAQ = [
+  ["What is billed separately?", "Domain, hosting, content writing, ad budgets, stock photos and AI or WhatsApp usage fees are paid separately, at cost."],
+  ["What happens after the 3 months of support?", "Your website stays live as long as you renew the domain and hosting. If you want us to keep looking after it, ask us for a quote."],
+  ["How do I pay?", "One-time projects are paid 50% in advance and 50% on delivery."],
+];
+
 export default function Packages() {
   const crumbs: [string, string][] = [["Packages", "/packages"]];
   return (
@@ -41,11 +47,9 @@ export default function Packages() {
         <h3 className="p-h">Taking several services together?</h3>
         <p className="p-mid">Tell us which services you want and the level: Basic, Mid or Growth. We quote them as one package.</p>
         <a className="btn" href="/contact">Ask for a group price</a>
-        <h3 className="p-h">Good to know</h3>
-        <ul className="p-notes">
-          <li>Domain, hosting, content writing, ad budgets, stock photos and AI or WhatsApp usage fees are paid separately, at cost.</li>
-          <li>One-time projects are paid 50% in advance and 50% on delivery.</li>
-        </ul>
+        <h3 className="p-h">Common questions</h3>
+        <div className="faq-list">{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+        <p className="p-mid">Read next: <a href="/notes/clinic-website-cost-in-india">What does a clinic website cost in India?</a></p>
       </section>
       <CallToAction />
     </PageShell>

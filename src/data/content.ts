@@ -170,7 +170,7 @@ export const seedReels = [
 ];
 
 export const seo = {
-  title: "Graphikardia — Web Design, SEO & Digital Marketing Studio in Bangalore",
+  title: "Websites and AI assistants for clinics in Bangalore | Graphikardia",
   description:
     "Graphikardia is a Bangalore web design and digital marketing studio for clinics, colleges and growing businesses: websites, branding, SEO, performance marketing, AI chatbots and reels.",
   keywords: "web design Bangalore, digital marketing agency Bangalore, healthcare marketing agency, hospital website design, college admissions marketing, SEO agency Bangalore, Instagram reels for doctors",

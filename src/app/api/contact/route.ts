@@ -35,8 +35,8 @@ export async function POST(req: Request) {
     page: clean(body.page, 200),
     ip_hash: ipHash,
   };
-  if (m.name.length < 2 || !EMAIL.test(m.email) || m.message.length < 10) {
-    return NextResponse.json({ ok: false, error: "Please add your name, a valid email and a short message." }, { status: 422 });
+  if (m.name.length < 2 || !EMAIL.test(m.email) || (m.message.length < 10 && m.org.length < 4)) {
+    return NextResponse.json({ ok: false, error: "Please add your name, a valid email, and your website or a short message." }, { status: 422 });
   }
   if (READONLY && process.env.GITHUB_TOKEN) {
     // On Vercel with GitHub connected: save to the private inbox repo, then email if set up.
