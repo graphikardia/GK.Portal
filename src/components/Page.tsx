@@ -19,6 +19,7 @@ export function PageShell({ crumbs = [], children, lang, home = false }: { crumb
         {crumbs.length > 1 && <nav className="crumbs" aria-label="Breadcrumb"><a href={crumbs[0][1]}>{crumbs[0][0]}</a> / <span>{crumbs[1][0]}</span></nav>}
         {children}
       </main>
+      {here !== "/contact" && <a className="btn stick" href="/contact" lang="en-IN">Get a free check</a>}
       <footer lang="en-IN"><div className="wrap">
         <span>© 2026 Graphikardia, Bangalore</span>
         <a href="mailto:hello@graphikardia.com">hello@graphikardia.com</a><a href="https://www.instagram.com/graphikardia">Instagram</a>
