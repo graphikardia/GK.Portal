@@ -11,7 +11,7 @@ const find = (slug: string) => getContent("graphikardia", defaults).notes.find((
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const n = find((await params).slug);
   if (!n) return {};
-  return { title: n.title, description: n.summary, alternates: { canonical: `/notes/${n.slug}` }, openGraph: { type: "article", title: n.title, description: n.summary, publishedTime: n.date } };
+  return { title: n.title, description: n.summary, alternates: { canonical: `/notes/${n.slug}` }, openGraph: { type: "article", title: n.title, description: n.summary, publishedTime: n.date, images: ["/opengraph-image"] } };
 }
 
 export default async function NotePage({ params }: { params: Promise<{ slug: string }> }) {

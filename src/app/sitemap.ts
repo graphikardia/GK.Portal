@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/kn`, changeFrequency: "monthly", priority: 0.6, alternates: langs },
     { url: `${SITE_URL}/hi`, changeFrequency: "monthly", priority: 0.6, alternates: langs },
     { url: `${SITE_URL}/clinics`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/ai-receptionist-for-clinics`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/packages`, changeFrequency: "monthly", priority: 0.8 },
     ...c.vitals.map((v) => ({ url: serviceUrl(v), changeFrequency: "monthly" as const, priority: 0.8 })),
     ...c.caseStudies.map((s) => ({ url: `${SITE_URL}/work/${s.slug}`, changeFrequency: "monthly" as const, priority: 0.8 })),

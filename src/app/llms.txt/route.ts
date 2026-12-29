@@ -18,6 +18,7 @@ ${c.vitals.map((v) => `- [${v.title}](${serviceUrl(v)}): ${v.lede}`).join("\n")}
 
 ## For clinics
 - [Websites and AI assistants for clinics](${SITE_URL}/clinics)
+- [AI receptionist for clinics](${SITE_URL}/ai-receptionist-for-clinics)
 - [Packages and starting prices](${SITE_URL}/packages)
 
 ## Selected work

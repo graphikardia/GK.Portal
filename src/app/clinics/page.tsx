@@ -39,7 +39,7 @@ export default function Clinics() {
       <section className="sec" id="prices"><h2>Website and AI assistant together</h2>
         <p className="lede">These are starting prices. Tell us what you need and we send a fixed quote.</p>
         <ClinicPacks />
-        <p className="p-mid"><a href="/packages">See prices for single services</a></p>
+        <p className="p-mid"><a href="/packages">See prices for single services</a> or <a href="/ai-receptionist-for-clinics">what the AI assistant can and cannot do</a>.</p>
       </section>
       <section className="sec"><h2>Questions clinics ask</h2>
         <div className="faq-list">{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>

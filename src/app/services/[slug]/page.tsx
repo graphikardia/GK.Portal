@@ -4,6 +4,7 @@ import { defaults } from "@/data/content";
 import { getContent } from "@/lib/store";
 import { SITE_URL, serviceUrl, slugify } from "@/lib/seo";
 import { CallToAction, PageShell } from "@/components/Page";
+import { serviceDetails } from "@/data/serviceDetails";
 
 export const dynamic = "force-dynamic";
 
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title,
     description: v.lede,
     alternates: { canonical: serviceUrl(v) },
-    openGraph: { title: `${title} · Graphikardia`, description: v.lede, url: serviceUrl(v) },
+    openGraph: { title: `${title} · Graphikardia`, description: v.lede, url: serviceUrl(v), images: ["/opengraph-image"] },
   };
 }
 
@@ -29,6 +30,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const { c, v } = find(slug);
   if (!v) notFound();
+  const d = serviceDetails[slug];
   const others = c.vitals.filter((x) => x !== v);
   const ld = {
     "@context": "https://schema.org",
@@ -51,6 +53,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           { "@type": "ListItem", position: 3, name: v.title, item: serviceUrl(v) },
         ],
       },
+      ...(d ? [{ "@type": "FAQPage", mainEntity: d.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] : []),
     ],
   };
   return (
@@ -64,10 +67,23 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <ul className="monitor-list svc-list">{v.includes.map((x) => <li key={x}>{x}</li>)}</ul>
         </div>
         <div>
-          <h2>How we work</h2>
-          <ol className="svc-steps">{c.protocol.map((p) => <li key={p.k}><strong>{p.k}.</strong> {p.v}</li>)}</ol>
+          {d ? <>
+            <h2>What it costs</h2>
+            <p>{d.price} <a href="/packages">See all prices</a>.</p>
+            <h2 className="cs-h">An example</h2>
+            <p><a href={d.example.href}>{d.example.name}</a>: {d.example.text}</p>
+          </> : <>
+            <h2>How we work</h2>
+            <ol className="svc-steps">{c.protocol.map((p) => <li key={p.k}><strong>{p.k}.</strong> {p.v}</li>)}</ol>
+          </>}
         </div>
       </section>
+      {d && (
+        <section className="sec"><h2>Common questions</h2>
+          <div className="faq-list">{d.faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+          <p className="p-mid">Read next: <a href={d.more[1]}>{d.more[0]}</a></p>
+        </section>
+      )}
       <CallToAction />
       <nav className="svc-more" aria-label="Other services">
         <h2>Other services</h2>

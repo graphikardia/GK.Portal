@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { absolute: d.title },
     description: d.description,
     alternates: { canonical: "/hi", languages: { "en-IN": SITE_URL, "kn-IN": `${SITE_URL}/kn`, "hi-IN": `${SITE_URL}/hi`, "x-default": SITE_URL } },
-    openGraph: { title: d.title, description: d.description, locale: d.lang.replace("-", "_") },
+    openGraph: { title: d.title, description: d.description, locale: d.lang.replace("-", "_"), images: ["/opengraph-image"] },
   };
 }
 
