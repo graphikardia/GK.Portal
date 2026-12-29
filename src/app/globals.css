@@ -179,4 +179,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}footer
  main h2,.project,.rows a,.v,.cta,.night li,.how li,.faq-list details,.notes-list li,.svc-grid>*,.lang-services li,.cs-results>*,.tile,.who-g>*{animation:s-in ease-out both;animation-timeline:view(block);animation-range:entry 0px entry 140px}
  .cta h2{animation:none}
 }}
-.inner .chat{display:grid;gap:10px;margin:24px 0 0;padding:clamp(20px,3vw,36px);max-width:640px;background:#f4f0ec;border-radius:16px}.inner .chat p{justify-self:start;max-width:85%;background:#fff;border-radius:16px 16px 16px 4px;padding:13px 17px}.inner .chat p:nth-child(odd){justify-self:end;background:var(--ink);color:#fff;border-radius:16px 16px 4px 16px}
+.sec>.chat{display:grid;gap:10px;margin:24px 0 0;padding:clamp(20px,3vw,36px);max-width:640px;background:#f4f0ec;border-radius:16px}.sec>.chat p{justify-self:start;max-width:85%;background:#fff;border-radius:16px 16px 16px 4px;padding:13px 17px}.sec>.chat p:nth-child(odd){justify-self:end;background:var(--ink);color:#fff;border-radius:16px 16px 4px 16px}
+/* Small-screen polish */
+.faq-list summary{display:flex;justify-content:space-between;align-items:center;gap:20px;list-style:none}.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:#f4f0ec;color:var(--ink);display:grid;place-items:center;font-size:22px;font-weight:500;line-height:1}.faq-list details[open] summary::after{content:"\2212";background:var(--red)}
+.crumbs a{display:inline-block;padding:10px 0;margin:-10px 0}.cf-row{align-items:end}
+@media (max-width:900px){
+.inner .stage{padding:150px 0 0}.inner .stage .run{top:0;margin-top:0}
+.menu nav{right:-8px;width:min(320px,calc(100vw - 40px));padding:10px 22px 22px}.menu nav a{padding:13px 0;border-bottom:1px solid var(--line)}.menu nav a:last-child{margin-top:18px;padding:14px;border:0;border-radius:99px;background:var(--ink);color:#fff;text-align:center}
+}
+@media (max-width:600px){
+.sec{padding-block:52px}.cta{margin-block:52px}.inner .stage{margin-top:28px}.pack .btn,.cta .btn,.night .btn{width:100%}
+footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px}footer span{grid-column:1/-1;order:9;margin-top:16px}footer a[href^=mailto]{grid-column:1/-1}
+}

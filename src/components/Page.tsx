@@ -13,7 +13,7 @@ export function PageShell({ crumbs = [], children, lang, home = false }: { crumb
         <a className="brand" href="/"><i aria-hidden />graphikardia</a>
         <nav className="nav-links" aria-label="Main">{links}</nav>
         <a className="btn" href="/contact">Get a free check</a>
-        <details className="menu"><summary>Menu</summary><nav aria-label="Main menu">{links}<a href="/contact">Contact</a></nav></details>
+        <details className="menu"><summary>Menu</summary><nav aria-label="Main menu">{links}<a href="/contact">Get a free check</a></nav></details>
       </div></div></header>
       <main id="main" lang={lang} className={home ? "" : "inner wrap"}>
         {crumbs.length > 1 && <nav className="crumbs" aria-label="Breadcrumb"><a href={crumbs[0][1]}>{crumbs[0][0]}</a> / <span>{crumbs[1][0]}</span></nav>}
