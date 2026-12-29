@@ -179,4 +179,4 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}footer
  main h2,.project,.rows a,.v,.cta,.night li,.how li,.faq-list details,.notes-list li,.svc-grid>*,.lang-services li,.cs-results>*,.tile,.who-g>*{animation:s-in ease-out both;animation-timeline:view(block);animation-range:entry 0px entry 140px}
  .cta h2{animation:none}
 }}
-.inner .chat{margin:0;padding:clamp(20px,3vw,36px);max-width:640px;background:#f4f0ec;border-radius:16px}
+.inner .chat{display:grid;gap:10px;margin:24px 0 0;padding:clamp(20px,3vw,36px);max-width:640px;background:#f4f0ec;border-radius:16px}.inner .chat p{justify-self:start;max-width:85%;background:#fff;border-radius:16px 16px 16px 4px;padding:13px 17px}.inner .chat p:nth-child(odd){justify-self:end;background:var(--ink);color:#fff;border-radius:16px 16px 4px 16px}
