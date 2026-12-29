@@ -8,7 +8,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     faq: [
       ["How long does a website take?", "A 5-page website takes 10 to 15 days. A 10-page website takes 25 to 40 days."],
       ["What do I pay for separately?", "Domain, hosting, content writing and stock photos are paid separately, at cost."],
-      ["What happens after the website goes live?", "Every website comes with 3 months of support."],
+      ["What happens after the website goes live?", "Every website comes with 3 months of support. After that, maintenance is usually billed every 3 months, and the amount depends on your package and how much you change or add."],
     ],
     more: ["Websites for clinics and doctors", "/clinics"],
   },

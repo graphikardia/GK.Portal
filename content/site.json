@@ -383,6 +383,42 @@
     "testimonials": [],
     "notes": [
       {
+        "slug": "website-maintenance-cost-in-india",
+        "title": "What does website maintenance cost in India?",
+        "date": "2026-12-29",
+        "summary": "Indian web companies advertise maintenance from about ₹2,500 to ₹20,000 a month for small business websites. See what changes the price and how we charge.",
+        "body": [
+          {
+            "h": "What companies charge",
+            "p": "When we looked in December 2026, Indian web companies advertised maintenance for small business websites from about ₹2,500 to ₹20,000 a month. Larger or custom websites cost more. These are advertised prices, and the work included differs a lot, so compare the list of tasks before the price."
+          },
+          {
+            "h": "How Graphikardia charges",
+            "p": "Every website we build comes with 3 months of support. After that, maintenance is usually billed every 3 months. The amount depends on your package, how many changes you need and how much new content or data you add. We agree the amount with you before the work starts."
+          },
+          {
+            "h": "What makes the price go up",
+            "p": "Frequent changes, new pages, new doctors or services, online booking, an AI assistant, more than one language and connections to other software all add work. A small website that rarely changes needs much less."
+          },
+          {
+            "h": "What maintenance should cover",
+            "p": "Ask for software and security updates, backups, checks that forms and booking still work, small text and photo changes, and help when something breaks. Ask how many changes are included and how quickly they are done."
+          },
+          {
+            "h": "What is billed separately",
+            "p": "Domain, hosting and AI or WhatsApp usage fees are not part of maintenance. You pay for them at cost. Large additions, such as a new section or a redesign, are quoted as new work."
+          },
+          {
+            "h": "Do you need it at all?",
+            "p": "If your website is simple and you can edit it yourself, you may only need occasional help. For a clinic, wrong timings, old fees or a broken booking form can cost you patients, so at least check the website every 3 months."
+          },
+          {
+            "h": "What to check every 3 months",
+            "p": "Send a test enquiry from your own form. Check the timings, fees, doctors and phone number. Open the website on a phone. Confirm when the domain and hosting renew, and that both are in your clinic's name."
+          }
+        ]
+      },
+      {
         "slug": "can-doctors-advertise-in-india",
         "title": "Can doctors advertise in India? The 2026 NMC rules",
         "date": "2026-12-29",

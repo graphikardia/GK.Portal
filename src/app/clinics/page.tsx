@@ -18,7 +18,7 @@ const FAQ = [
   ["What does the AI assistant do?", "It answers common questions about your clinic, such as services and timings, using the information you give us. It then collects the patient’s name and contact details and sends the enquiry to you. It is for enquiries, not for medical advice."],
   ["Can patients book an appointment on the website?", "Yes. Patients can send a booking request with the doctor and the reason, and your clinic confirms the time. The clinic websites we have built work this way."],
   ["What do I pay for separately?", "Domain, hosting, content writing, stock photos and AI or WhatsApp usage fees are paid separately, at cost."],
-  ["What happens after the website goes live?", "Every website comes with 3 months of support."],
+  ["What happens after the website goes live?", "Every website comes with 3 months of support. After that, maintenance is usually billed every 3 months, and the amount depends on your package and how much you change or add."],
 ];
 
 export default function Clinics() {

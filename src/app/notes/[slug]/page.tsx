@@ -15,17 +15,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function NotePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { founder, studio } = getContent("graphikardia", defaults);
   const n = find((await params).slug);
   if (!n) notFound();
   const crumbs: [string, string][] = [["Notes", "/notes"], [n.title, `/notes/${n.slug}`]];
   return (
     <PageShell crumbs={crumbs}>
       <Ld data={{ "@context": "https://schema.org", "@graph": [
-        { "@type": "BlogPosting", headline: n.title, description: n.summary, datePublished: n.date, dateModified: n.date, author: { "@id": `${SITE_URL}/#org`, "@type": "Organization", name: "Graphikardia" }, publisher: { "@id": `${SITE_URL}/#org` }, mainEntityOfPage: `${SITE_URL}/notes/${n.slug}`, inLanguage: "en-IN" },
+        { "@type": "BlogPosting", headline: n.title, description: n.summary, datePublished: n.date, dateModified: n.date, author: { "@type": "Person", "@id": "https://gokula.graphikardia.com/#person", name: founder.name, url: studio.founderSite }, publisher: { "@id": `${SITE_URL}/#org` }, mainEntityOfPage: `${SITE_URL}/notes/${n.slug}`, inLanguage: "en-IN" },
         breadcrumbLd(crumbs),
       ] }} />
       <article className="note">
-        <p className="byline"><time dateTime={n.date}>{new Date(n.date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}</time> · Graphikardia</p>
+        <p className="byline"><time dateTime={n.date}>{new Date(n.date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}</time> · By <a href="/about">{founder.name}</a>, founder of Graphikardia</p>
         <h1 className="note-title">{n.title}</h1>
         <p className="svc-lede note-lede">{n.summary}</p>
         {n.body.map((b) => (
